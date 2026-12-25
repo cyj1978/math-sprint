@@ -118,7 +118,7 @@ $py='C:\Users\cgh38\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\py
 - 实测（同机无头 Edge，390×900）：FCP 672ms → 296ms，DOMContentLoaded 687ms → 263ms；公式节点数量一致（1371 个 `mjx-container`），多解题页与研究弹层渲染正常（`shot_m_perf.png`、`shot_m_research.png`）。
 - 桌面最新单文件 2.67MB / 22:45；旧 12:39 版请删除重发。热点服务不自动常驻，需完整版时再双击“手机刷题（热点）”。
 
-## 十一、体验修复与进度备份（2026-12-25 13:13）
+## 十一、体验修复与进度备份（2026-12-25 13:29）
 
 - **模拟卷复盘修复**：复盘页“上一题/下一题”此前会触发 `renderMockExam → renderMockResult` 跳回成绩页；现在已交卷状态会停留在复盘并保留解析。模拟卷/复盘页左右滑动改为切模拟题（此前误绑到章节刷题列表）。复盘标记后立即显示“已掌握/错题”标签并同步计划页进度卡。
 - **刷题位置保留**：从别的 Tab 切回“刷题”不再重置回第 1 题；保留当前题号、已显示答案与选项状态（筛选/换章仍会重置到第 1 题）。
@@ -129,6 +129,7 @@ $py='C:\Users\cgh38\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\py
   - **重置进度**：弹确认（提示不可撤销、建议先导出），确认后清空全部 `he_math_*` 并刷新。
   - 备份只含本机进度/设置，不含题目（题库已内嵌）；复盘里给模拟题打的标记也随进度保存，但 139 题进度/错题本仍只统计章节题库。
 - **诚实文案**：模拟复盘底部注明“错题本与 139 题进度只统计章节题库”，避免把模拟题标记误当成章节错题。
-- **单文件同步**：`高数手机版.html` 2,679,499 字节（2026-12-25 13:13），已同步到 `D:\高数速刷\高数一100分速刷_手机版.html`、`D:\OneDrive\Desktop\高数一100分速刷_手机版.html` 与 `高数一100分速刷_手机版.zip`（831,809 字节，内含 `高数手机版.html`），三份 HTML 哈希一致。
+- **单文件同步**：`高数手机版.html` 2,679,821 字节（2026-12-25 13:29），已同步到 `D:\高数速刷\高数一100分速刷_手机版.html`、`D:\OneDrive\Desktop\高数一100分速刷_手机版.html` 与 `高数一100分速刷_手机版.zip`（831,994 字节，内含 `高数手机版.html`），三份 HTML 哈希一致。`<head>` 增加内联 data: SVG favicon，避免线上请求 `/favicon.ico` 产生 404。
 - **自动化验证**（headless Chrome，390×844）：**122/122 通过**，`pageErrors=0 consoleErrors=0`；覆盖刷题/筛选/答题卡/滑动、速查搜索+MathJax、方法卡/深色/字号、模拟 A 作答→退出→恢复→交卷→复盘上下题/滑动/标记、刷新持久化、导出（弹层 JSON / 下载文件一致 / 复制）、重置取消与确认、非法导入拒绝、粘贴导入、文件导入、设置恢复、单文件离线刷题与 MathJax 异步排版。
 - **回退**：改动前的 `app.js / app.css / index.html / build_single.py / README.md` 与旧单文件、旧 zip 备份在 `D:\Tools\backup\math_exam_20261225\`。
+- **GitHub Pages 线上版**：仓库 `cyj1978/math-sprint`，地址 `https://cyj1978.github.io/math-sprint/`（部署单文件构建为 `index.html` + README + `.nojekyll`，不含 60 页原卷图；线上 headless Chrome 回归 122/122，`pageErrors=0 consoleErrors=0`）。
