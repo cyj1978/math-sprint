@@ -465,6 +465,22 @@ html[data-theme="dark"] .tchip.active b,html[data-theme="dark"] .tchip.active sm
 .tmod-prog{flex:0 0 auto;font-size:.72rem;font-weight:700;color:var(--accent);white-space:nowrap}
 .tmod .var-card{margin-top:7px}
 .tstage-foot{line-height:1.7}
+.target-tools{flex-wrap:wrap}
+.target-tools input{flex:1 1 180px}
+.tselect{flex:0 0 auto;max-width:46vw;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 8px;font-size:.8rem;color:var(--ink)}
+.tfilter-note{font-size:.76rem;color:var(--muted);margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tfilter-note b{color:var(--accent)}
+.tfilter-note button{font-size:.7rem;padding:3px 8px;border-radius:9px}
+.icon-btn.star{font-size:1.05rem;color:var(--muted)}
+.icon-btn.star.on{color:#d97706;background:var(--accent-soft);border-color:var(--accent)}
+.note-input{width:100%;min-height:92px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font-size:.86rem;line-height:1.7;font-family:var(--sans)}
+.gs-sec{font-size:.72rem;font-weight:700;color:var(--accent);margin:10px 0 4px;display:flex;align-items:center;gap:6px}
+.gs-sec small{font-weight:400;color:var(--muted)}
+.gs-row{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;padding:8px 10px;border-radius:11px;background:var(--card2);border:1px solid var(--line);margin-bottom:5px;line-height:1.55}
+.gs-tag{flex:0 0 auto;font-size:.62rem;font-weight:700;color:var(--teal);background:var(--teal-soft);border-radius:6px;padding:1px 6px;margin-top:2px;white-space:nowrap}
+.gs-main{flex:1;min-width:0;font-size:.82rem;font-family:var(--serif);display:flex;flex-direction:column}
+.gs-main small{font-family:var(--sans);color:var(--muted);font-size:.68rem}
+.gs-more{font-size:.7rem;margin:2px 0 6px}
 
 /* boost: diagnostic / review / flash cards */
 .boost-card h3{font-size:1rem;margin-bottom:4px}
@@ -610,6 +626,7 @@ window.MathJax = {
     <button data-view="pages">原卷</button>
   </nav>
   <div class="top-actions">
+    <button id="globalSearchBtn" title="全局搜索" aria-label="全局搜索">🔍</button>
     <button id="fontDown" title="缩小字号" aria-label="缩小字号">A−</button>
     <button id="fontUp" title="放大字号" aria-label="放大字号">A+</button>
     <button id="themeBtn" title="深色/浅色" aria-label="切换主题">🌙</button>
@@ -659,7 +676,8 @@ window.MathJax = {
     <h3>🎯 强化训练 · 诊断 / 复习 / 闪卡</h3>
     <p class="muted" id="boostSummary">今日待复习 0 题 · 错题 0 题 · 闪卡已掌握 0/35 张</p>
     <div class="boost-actions">
-      <button class="primary" onclick="app.openBoost('diag')">开始诊断（15 题）</button>
+      <button class="primary" onclick="app.startDailyDrill()">🔥 每日一练（10 题）</button>
+      <button onclick="app.openBoost('diag')">诊断（15 题）</button>
       <button onclick="app.openBoost('review')">今日复习 <span id="dueBadge">0</span></button>
       <button onclick="app.openBoost('cards')">闪卡速记</button>
     </div>
@@ -732,6 +750,7 @@ window.MathJax = {
     <div class="backup-actions">
       <button onclick="app.openBackupExport()">导出备份</button>
       <button onclick="app.openBackupImport()">导入恢复</button>
+      <button onclick="app.exportWrongBook()">导出错题本/笔记 .md</button>
       <button class="danger" onclick="app.resetAll()">重置进度</button>
     </div>
     <p class="muted" id="backupSummary" style="margin:9px 0 0"></p>
@@ -776,6 +795,7 @@ window.MathJax = {
     <div><h2>目标路线 · 考研数一 150 / CMC 非数 A</h2><p class="muted">总目标：考研数学一 150、全国大学生数学竞赛（非数学类 A 类）国奖。原则：<b>分阶段推进、不乱序</b>；每个阶段先达标（≥60%）再进下一阶段；以题促学，每题先写再展开解析。</p></div>
   </div>
   <div class="chapter-scroll" id="targetTabs"></div>
+  <div class="kp-tools target-tools"><input id="targetSearch" type="search" placeholder="搜索目标题库：题干 / 关键词 / 答案 / 年份…"><select id="targetYear" class="tselect" aria-label="按数三真题年份筛选"></select></div>
   <div id="targetStage"></div>
 </section>
 
@@ -811,6 +831,7 @@ window.MathJax = {
   <div class="section-head">
     <div><h2>方法卡 · 公式 · 易错</h2><p class="muted">先背“口诀/方法卡”，再用公式速查补细节。考前只看这一页。</p></div>
   </div>
+  <div class="kp-tools"><input id="formulaSearch" type="search" placeholder="搜索方法卡 / 公式关键词（如：分部、渐近线、中值定理）…"></div>
   <div id="memoryStage"></div>
   <div class="seg" id="formulaTabs">
     <button class="active" data-tab="memory">方法口诀卡</button>
@@ -15532,7 +15553,13 @@ window.TARGET = {
   const TARGET = window.TARGET || { stages: [] };
   const TSTAGES = TARGET.stages || [];
   const TQ_BY_ID = {};
-  TSTAGES.forEach((st) => (st.modules || []).forEach((m) => (m.qs || []).forEach((q) => { TQ_BY_ID[q.id] = { q: q, stage: st.id, mod: m.id, modName: m.name }; })));
+  const TARGET_YEARS = [];
+  TSTAGES.forEach((st) => (st.modules || []).forEach((m) => (m.qs || []).forEach((q) => {
+    TQ_BY_ID[q.id] = { q: q, stage: st.id, mod: m.id, modName: m.name };
+    const ym = String(q.source || '').match(/^(\d{4})\s*年考研数学三真题/);
+    if (ym && TARGET_YEARS.indexOf(ym[1]) < 0) TARGET_YEARS.push(ym[1]);
+  })));
+  TARGET_YEARS.sort();
   const KP_BY_ID = {}, KP_BY_Q = {};
   KPS.forEach((k) => {
     KP_BY_ID[k.id] = k;
@@ -15543,6 +15570,7 @@ window.TARGET = {
   const LS_GAME = 'he_math_game_v1';
   const LS_REVIEW = 'he_math_review_v1';
   const LS_DIAG = 'he_math_diag_v1';
+  const LS_MARKS = 'he_math_marks_v1';
   const REVIEW_DAYS = [1, 2, 4, 7, 15, 30];
   const MOCK_KEY = (id) => 'he_math_mock_' + id;
   const FLASH = [];
@@ -15600,7 +15628,8 @@ window.TARGET = {
     kpChapter: 'all', kpSearch: '', kpTodo: false, kpFocus: '', kpOpen: {}, varOpen: {}, kpTier: 'all',
     review: {}, lastDiag: null, diag: null, diagTimer: null, boostTab: 'diag', flashIdx: 0, flashFlip: false, flashShuffle: false,
     queue: null, queueLabel: '',
-    targetStage: 's1', tOpen: {},
+    targetStage: 's1', tOpen: {}, targetSearch: '', targetYear: 'all',
+    marks: {}, formulaSearch: '',
     list: [], idx: 0, selected: null, revealed: false, answerTab: 'quick', order: null,
     progress: {}, prefs: { theme: 'light', fontSize: 16 },
     game: { xp: 0, streak: 0, best: 0, daily: { date: '', count: 0, goal: 20 }, achievements: {}, awarded: {} },
@@ -15649,6 +15678,11 @@ window.TARGET = {
   function saveReview() { try { localStorage.setItem(LS_REVIEW, JSON.stringify(state.review)); } catch (e) {} }
   function loadDiag() { try { state.lastDiag = JSON.parse(localStorage.getItem(LS_DIAG) || 'null'); } catch (e) { state.lastDiag = null; } }
   function saveDiag() { try { localStorage.setItem(LS_DIAG, JSON.stringify(state.lastDiag)); } catch (e) {} }
+  function loadMarks() { try { state.marks = JSON.parse(localStorage.getItem(LS_MARKS) || '{}') || {}; } catch (e) { state.marks = {}; } }
+  function saveMarks() { try { localStorage.setItem(LS_MARKS, JSON.stringify(state.marks)); } catch (e) {} }
+  function markEntry(id, create) { let m = state.marks[id]; if (!m && create) { m = {}; state.marks[id] = m; } return m || {}; }
+  function isStar(id) { return !!(state.marks[id] && state.marks[id].star); }
+  function getNote(id) { return (state.marks[id] && state.marks[id].note) || ''; }
   function dateStr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function addDays(n) { const d = new Date(); d.setDate(d.getDate() + n); return dateStr(d); }
   function scheduleReview(id, mastered) {
@@ -15748,8 +15782,9 @@ window.TARGET = {
     if (state.status === 'unseen') arr = arr.filter((q) => !mastery(q.id));
     else if (state.status === 'wrong') arr = arr.filter((q) => mastery(q.id) === 1);
     else if (state.status === 'mastered') arr = arr.filter((q) => mastery(q.id) === 2);
+    else if (state.status === 'star') arr = arr.filter((q) => isStar(q.id));
     const kw = state.search.trim().toLowerCase();
-    if (kw) arr = arr.filter((q) => [q.stem, q.topic, q.keyPoint, q.answer, q.secName, q.chTitle, q.label || q.no, q.kpName || '', q.kpAngle || ''].join(' ').toLowerCase().indexOf(kw) >= 0);
+    if (kw) arr = arr.filter((q) => [q.stem, q.topic, q.keyPoint, q.answer, q.secName, q.chTitle, q.label || q.no, q.kpName || '', q.kpAngle || '', getNote(q.id)].join(' ').toLowerCase().indexOf(kw) >= 0);
     if (state.order && state.order.length) { const pos = {}; state.order.forEach((id, i) => { pos[id] = i; }); arr.sort((a, b) => (pos[a.id] == null ? 1e9 : pos[a.id]) - (pos[b.id] == null ? 1e9 : pos[b.id])); }
     state.list = arr;
     if (!keep) { state.idx = 0; state.selected = null; state.revealed = false; }
@@ -15820,6 +15855,10 @@ window.TARGET = {
     if (q.note) extra += '<details class="acc"><summary>题目说明 / 官方勘误</summary><div class="inner">' + rich(q.note) + '</div></details>';
     if (q.officialSolution) extra += '<details class="acc"><summary>官方答案页原文（错配的另一题，仅供核对）</summary><div class="inner">' + rich(q.officialSolution) + '</div></details>';
     if (q.source) extra += '<div class="qfoot"><div class="key"><b>来源</b> ' + rich(q.source) + '</div></div>';
+    if (q.kind === 'chapter') {
+      const noteTxt = getNote(q.id);
+      extra += '<details class="acc note-acc"><summary>📝 我的笔记 / 错因' + (noteTxt ? '（已写 ' + noteTxt.length + ' 字）' : '') + '</summary><div class="inner"><textarea class="note-input" id="qNote" placeholder="写错因 / 关键思路 / 口诀…自动保存到本机，随备份导出">' + esc(noteTxt) + '</textarea><div class="muted" style="font-size:.7rem;margin-top:4px">自动保存 · 可按「★ 收藏」或错题本导出</div></div></details>';
+    }
     if (q.kind === 'chapter' && q.chTitle) {
       const ch = QUIZ.chapters.filter((c) => c.chapter === q.chapter)[0];
       if (ch && ch.note) extra += '<details class="acc"><summary>本章说明 / 勘误 / 选做规则</summary><div class="inner">' + rich(ch.note) + '</div></details>';
@@ -15905,9 +15944,11 @@ window.TARGET = {
       opts = '<div class="qfill"><input id="fillInput" type="text" placeholder="可先输入你的答案；再点“显示答案”自评" value="' + esc(state.fillVal || '') + '"></div>';
     }
     const answerHtml = state.revealed ? '<div class="qanswer">' + answerPanel(q) + '</div>' : '';
+    const starred = isStar(q.id);
+    const starBtn = '<button class="icon-btn star' + (starred ? ' on' : '') + '" onclick="app.toggleStar()" title="收藏本题" aria-label="收藏本题">' + (starred ? '★' : '☆') + '</button>';
     const actions = state.revealed
-      ? '<button class="big primary" onclick="app.goNext()">下一题 →</button><button class="icon-btn" onclick="app.mark(1)" title="加入错题">✗</button><button class="icon-btn" onclick="app.mark(2)" title="我掌握了">✓</button>'
-      : '<button class="big primary" onclick="app.reveal()">提交 / 显示答案</button>';
+      ? '<button class="big primary" onclick="app.goNext()">下一题 →</button>' + starBtn + '<button class="icon-btn" onclick="app.mark(1)" title="加入错题">✗</button><button class="icon-btn" onclick="app.mark(2)" title="我掌握了">✓</button>'
+      : '<button class="big primary" onclick="app.reveal()">提交 / 显示答案</button>' + starBtn;
     const queueBar = state.queue ? '<div class="queue-bar"><b>' + esc(state.queueLabel || '专项队列') + '</b><span>共 ' + state.list.length + ' 题 · 当前 ' + (state.idx + 1) + '</span><button onclick="app.exitQueue()">退出队列</button></div>' : '';
     stage.innerHTML = queueBar + '<article class="qcard" id="qcard">' +
       '<div class="qmeta">' + meta + '</div>' + kpRow +
@@ -15919,6 +15960,8 @@ window.TARGET = {
     typeset(stage);
     renderGameHUD();
     const fi = $('#fillInput'); if (fi) fi.addEventListener('input', () => { state.fillVal = fi.value; });
+    const ni = $('#qNote');
+    if (ni) ni.addEventListener('input', () => { const m = markEntry(q.id, true); m.note = ni.value; saveMarks(); });
   }
   function bindSwipe(el, onNext, onPrev) {
     if (!el || el._swipe) return; el._swipe = true;
@@ -15942,7 +15985,7 @@ window.TARGET = {
       '<div style="font-size:.78rem;color:var(--muted);margin:2px 0 4px">题型</div><div class="sheet-tabs">' +
       chip(state.type, 'type', 'all', '全部') + types.map((t) => chip(state.type, 'type', t, TYPE_LABEL[t] || t)).join('') + '</div>' +
       '<div style="font-size:.78rem;color:var(--muted);margin:6px 0 4px">状态</div><div class="sheet-tabs">' +
-      chip(state.status, 'status', 'all', '全部') + chip(state.status, 'status', 'unseen', '未刷') + chip(state.status, 'status', 'wrong', '错题') + chip(state.status, 'status', 'mastered', '已掌握') + '</div>' +
+      chip(state.status, 'status', 'all', '全部') + chip(state.status, 'status', 'unseen', '未刷') + chip(state.status, 'status', 'wrong', '错题') + chip(state.status, 'status', 'mastered', '已掌握') + chip(state.status, 'status', 'star', '★ 收藏') + '</div>' +
       '<div style="font-size:.78rem;color:var(--muted);margin:6px 0 4px">搜索</div><input class="sheet-search" id="sheetSearch" placeholder="题干/知识点/答案…" value="' + esc(state.search) + '">' +
       '<div style="display:flex;gap:8px;margin-top:10px"><button class="primary" style="flex:1" onclick="app.applySheetFilter()">应用筛选</button><button onclick="app.clearFilters();app.closeSheet()">清除</button></div>');
     setTimeout(() => { const i = $('#sheetSearch'); if (i) i.focus(); }, 150);
@@ -15997,7 +16040,6 @@ window.TARGET = {
   app.gotoQ = function (i) { state.idx = +i; state.selected = null; state.revealed = false; state.fillVal = ''; closeSheet(); renderPractice(); window.scrollTo({ top: 0, behavior: 'auto' }); };
   app.openPalette = function () {
     if (!state.list.length) return;
-    const curQ = state.list[state.idx];
     const groups = []; let g = null;
     state.list.forEach((q, i) => { if (!g || g.si !== q.secIndex || g.ch !== q.chapter) { g = { ch: q.chapter, si: q.secIndex, name: q.chTitle + ' · ' + q.secName, items: [] }; groups.push(g); } g.items.push({ q, i }); });
     openSheet('<div class="sheet-title">答题卡 · 当前 ' + (state.idx + 1) + '/' + state.list.length + '<button onclick="app.closeSheet()">关闭</button></div>' +
@@ -16008,6 +16050,17 @@ window.TARGET = {
   app.toggleRandom = function () { if (!state.list.length) return; if (state.queue) { const q = state.queue.slice(); for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = q[i]; q[i] = q[j]; q[j] = t; } state.queue = q; } else { const ids = state.list.map((q) => q.id); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = ids[i]; ids[i] = ids[j]; ids[j] = t; } state.order = ids; } applyFilters(false); renderPractice(); toast('已随机排序'); };
   app.exitQueue = function () { state.queue = null; state.queueLabel = ''; state.chapter = 'all'; state.type = 'all'; state.status = 'all'; state.search = ''; state.order = null; applyFilters(false); renderChapterChips(); renderPractice(); };
   app.startQueue = function (ids, label) { const arr = (ids || []).filter((id) => ALL_BY_ID[id]); if (!arr.length) { toast('队列为空'); return; } state.queue = arr; state.queueLabel = label || '专项队列'; state.chapter = 'all'; state.type = 'all'; state.status = 'all'; state.search = ''; state.order = null; applyFilters(false); renderChapterChips(); switchView('practice'); renderPractice(); toast('已进入：' + state.queueLabel + '（' + arr.length + ' 题）'); };
+  app.toggleStar = function () { if (!state.list.length) return; const q = state.list[state.idx]; const m = markEntry(q.id, true); if (m.star) { delete m.star; if (!m.note) delete state.marks[q.id]; toast('已取消收藏'); } else { m.star = 1; toast('已收藏 ★（筛选→收藏 查看）'); } saveMarks(); renderPractice(); };
+  app.startDailyDrill = function () {
+    const picked = [], seen = {};
+    const add = (q) => { if (q && !seen[q.id] && picked.length < 10) { seen[q.id] = 1; picked.push(q.id); } };
+    dueQuestions().slice(0, 4).forEach(add);
+    shuffleArr(ALL.filter((q) => mastery(q.id) === 1)).forEach(add);
+    shuffleArr(ALL.filter((q) => !mastery(q.id))).forEach(add);
+    shuffleArr(ALL.filter((q) => mastery(q.id) === 2)).forEach(add);
+    if (!picked.length) { toast('题库为空'); return; }
+    app.startQueue(picked, '每日一练 · 智能 10 题');
+  };
   $('#filterBtn').addEventListener('click', app.openFilter);
   $('#paletteBtn').addEventListener('click', app.openPalette);
   $('#randomBtn').addEventListener('click', app.toggleRandom);
@@ -16151,6 +16204,15 @@ window.TARGET = {
   if (kpSearchEl) kpSearchEl.addEventListener('input', () => { clearTimeout(kpTimer); kpTimer = setTimeout(() => { state.kpSearch = kpSearchEl.value; state.kpFocus = ''; renderKpView(); }, 180); });
   const kpTodoEl = $('#kpTodoBtn');
   if (kpTodoEl) kpTodoEl.addEventListener('click', () => app.toggleKpTodo());
+  let targetTimer = null;
+  const targetSearchEl = $('#targetSearch');
+  if (targetSearchEl) targetSearchEl.addEventListener('input', () => { clearTimeout(targetTimer); targetTimer = setTimeout(() => { state.targetSearch = targetSearchEl.value; renderTarget(); }, 180); });
+  const targetYearEl = $('#targetYear');
+  if (targetYearEl) targetYearEl.addEventListener('change', () => app.setTargetYear(targetYearEl.value));
+  const formulaSearchEl = $('#formulaSearch');
+  if (formulaSearchEl) formulaSearchEl.addEventListener('input', () => { state.formulaSearch = formulaSearchEl.value; renderFormulaTab(); });
+  const globalSearchBtn = $('#globalSearchBtn');
+  if (globalSearchBtn) globalSearchBtn.addEventListener('click', () => app.openGlobalSearch(''));
 
   // ---------- target roadmap: 考研数一 150 / CMC 非数 A ----------
   function stageStats(st) {
@@ -16195,9 +16257,22 @@ window.TARGET = {
       const pct = ps.total ? ps.done / ps.total : 0;
       if (pct < 0.3 && !confirm('上一阶段（' + prev.title + '）完成度只有 ' + Math.round(pct * 100) + '%，建议先打好基础。仍要进入下一阶段吗？')) return;
     }
-    state.targetStage = id; renderTarget(); window.scrollTo({ top: 0, behavior: 'auto' });
+    state.targetStage = id; state.targetYear = 'all'; renderTarget(); window.scrollTo({ top: 0, behavior: 'auto' });
     try { history.replaceState(null, '', '#target=' + id); } catch (e) {}
   };
+  app.clearTargetFilter = function () { state.targetSearch = ''; state.targetYear = 'all'; const i = $('#targetSearch'); if (i) i.value = ''; renderTarget(); };
+  app.openTargetQ = function (qid) {
+    const info = TQ_BY_ID[qid]; if (!info) return;
+    closeSheet();
+    state.targetStage = info.stage; state.targetSearch = ''; state.targetYear = 'all'; state.tOpen[qid] = true;
+    const si = $('#targetSearch'); if (si) si.value = '';
+    switchView('target'); renderTarget();
+    setTimeout(() => {
+      const el = document.querySelector('.tq-card[data-tq="' + qid + '"]');
+      if (el) { el.scrollIntoView({ behavior: 'auto', block: 'start' }); const body = el.querySelector('.tq-body'); if (body && body.hidden) { body.hidden = false; const btn = el.querySelector('.var-toggle'); if (btn) btn.textContent = '收起解析'; typeset(body); } }
+    }, 60);
+  };
+  app.setTargetYear = function (y) { state.targetYear = y || 'all'; if (state.targetYear !== 'all') state.targetStage = 's4'; renderTarget(); };
   function renderTarget() {
     const tabsEl = $('#targetTabs'), wrap = $('#targetStage'); if (!wrap) return;
     renderTargetHome();
@@ -16208,17 +16283,40 @@ window.TARGET = {
       return '<button class="tchip' + (s.id === st.id ? ' active' : '') + '" onclick="app.setTargetStage(\'' + s.id + '\')"><b>阶段' + (i + 1) + ' · ' + esc(s.tier || '') + '</b><span>' + esc(String(s.title || '').replace(/^阶段[一二三四五]\s*·\s*/, '')) + '</span><small>' + p + '% · ' + ss.done + '/' + ss.total + '</small></button>';
     }).join('');
     const ss = stageStats(st); const pct = ss.total ? Math.round(ss.done / ss.total * 100) : 0;
+    const ySel = $('#targetYear');
+    if (ySel) {
+      let opts = '<option value="all">全部年份</option>';
+      TARGET_YEARS.forEach((y) => { opts += '<option value="' + y + '"' + (String(state.targetYear) === y ? ' selected' : '') + '>' + y + ' 年数三真题</option>'; });
+      ySel.innerHTML = opts; ySel.value = state.targetYear || 'all';
+    }
+    const tkw = state.targetSearch.trim().toLowerCase();
+    const tyear = state.targetYear || 'all';
+    const tActive = !!(tkw || tyear !== 'all');
+    const tMatch = (q) => {
+      if (tyear !== 'all' && String(q.source || '').indexOf(tyear + ' 年') < 0) return false;
+      if (tkw) { const hay = [q.stem, q.answer, q.source, q.trap, q.angle || '', (q.steps || []).join(' ')].join(' ').toLowerCase(); if (hay.indexOf(tkw) < 0) return false; }
+      return true;
+    };
+    let hits = 0;
+    if (st.mode !== 'home') (st.modules || []).forEach((m) => (m.qs || []).forEach((q) => { if (tMatch(q)) hits++; }));
+    const filterNote = tActive ? '<div class="tfilter-note">筛选：' + (tyear !== 'all' ? '<b>' + esc(tyear) + ' 年</b> ' : '') + (tkw ? '关键词“<b>' + esc(state.targetSearch.trim()) + '</b>” ' : '') + '命中 <b>' + hits + '</b> 题 <button onclick="app.clearTargetFilter()">清除筛选</button></div>' : '';
     let html = '<div class="card tstage-head"><div class="eyebrow">当前阶段 · ' + esc(st.tier || '') + '</div><h3>' + esc(st.title || '') + '</h3><p class="tgoal">' + esc(st.goal || '') + '</p><p class="muted">' + esc(st.how || '') + '</p>' +
-      '<div class="result-grid"><div><b>' + ss.done + '/' + ss.total + '</b><span>已掌握</span></div><div><b>' + ss.wrong + '</b><span>错题</span></div><div><b>' + pct + '%</b><span>完成度</span></div></div><div class="progress thin"><i style="width:' + pct + '%"></i></div></div>';
+      '<div class="result-grid"><div><b>' + ss.done + '/' + ss.total + '</b><span>已掌握</span></div><div><b>' + ss.wrong + '</b><span>错题</span></div><div><b>' + pct + '%</b><span>完成度</span></div></div><div class="progress thin"><i style="width:' + pct + '%"></i></div>' + filterNote + '</div>';
     if (st.mode === 'home') {
       html += '<div class="card"><h3 style="font-size:1rem">阶段一怎么刷（现有主题库）</h3><ul class="tight"><li><b>章节刷题</b>：5 章 139 题原题 + 官方解析（单选/填空/计算/证明/应用）。</li><li><b>考点·变式</b>：43 个考点 / 142 道变式（54 道 985 名校期末参考），按 <b>保分 → 提能 → 挑战</b> 三段刷。</li><li><b>强化·诊断</b>：15 题诊断找薄弱章节；错题按 1/2/4/7/15/30 天间隔复习；35 张闪卡速记。</li><li><b>达标线</b>：阶段一完成度 ≥60% 再进入阶段二（数一强化），不要跳级。</li></ul><div class="boost-actions"><button class="primary" onclick="switchView(\'kp\')">去考点·变式（保分→提能→挑战）→</button><button onclick="switchView(\'boost\')">去诊断/复习</button><button onclick="switchView(\'practice\')">去章节刷题</button></div></div>';
     } else {
-      html += (st.modules || []).map((m, mi) => {
-        const mt = (m.qs || []).length; let md = 0; (m.qs || []).forEach((q) => { if (mastery('g:' + q.id) === 2) md++; });
-        return '<div class="card tmod"><div class="tmod-head"><h3>' + (mi + 1) + '. ' + esc(m.name) + '</h3><span class="tmod-prog">' + md + '/' + mt + '</span></div><p class="muted" style="margin:0 0 6px">' + esc(m.desc || '') + '</p>' + (m.qs || []).map(tqCardHtml).join('') + '</div>';
-      }).join('');
+      const visMods = (st.modules || []).map((m, mi) => ({ m: m, mi: mi, qs: (m.qs || []).filter(tMatch) })).filter((x) => !tActive || x.qs.length);
+      if (!visMods.length) {
+        html += '<div class="card empty">没有匹配的题目。<br><button class="pill" style="margin-top:8px" onclick="app.clearTargetFilter()">清除筛选</button> <button class="pill" style="margin-top:8px" onclick="app.setTargetYear(\'all\');app.setTargetStage(\'s4\')">看全部数三真题</button></div>';
+      } else {
+        html += visMods.map((x) => {
+          const m = x.m, mt = (m.qs || []).length; let md = 0; (m.qs || []).forEach((q) => { if (mastery('g:' + q.id) === 2) md++; });
+          const prog = tActive ? ('命中 ' + x.qs.length + '/' + mt) : (md + '/' + mt);
+          return '<div class="card tmod"><div class="tmod-head"><h3>' + (x.mi + 1) + '. ' + esc(m.name) + '</h3><span class="tmod-prog">' + prog + '</span></div><p class="muted" style="margin:0 0 6px">' + esc(m.desc || '') + '</p>' + x.qs.map(tqCardHtml).join('') + '</div>';
+        }).join('');
+      }
       const next = TSTAGES[TSTAGES.indexOf(st) + 1];
-      html += '<div class="card note-card tstage-foot"><b>阶段说明：</b>本阶段 ' + ss.total + ' 题，全部为高质量母题 + 原创解析（参考《猪狗冲刺100题》、考研真题风格与 CMC 非数 A 常考题型；非原题照抄）。掌握 ≥60% 后可进入下一阶段' + (next ? '「' + esc(next.title) + '」' : '（最终冲刺）') + '。数三真题（1987–2019）接入后会在对应模块标注年份与真题编号。</div>';
+      html += '<div class="card note-card tstage-foot"><b>阶段说明：</b>本阶段 ' + ss.total + ' 题，全部为高质量母题 + 原创解析（参考《猪狗冲刺100题》、考研真题风格与 CMC 非数 A 常考题型；非原题照抄）。掌握 ≥60% 后可进入下一阶段' + (next ? '「' + esc(next.title) + '」' : '（最终冲刺）') + '。数三真题（1987–2019 全部 33 年）已全部录入，可按上方“年份”下拉筛选或输入关键词搜索。</div>';
     }
     wrap.innerHTML = html;
     typeset(wrap);
@@ -16417,7 +16515,6 @@ window.TARGET = {
     const out = { examId: s.mock.examId, idx: s.idx, answers: s.st.answers, remaining: s.st.remaining, deadline: s.st.deadline, submitted: s.st.submitted, elapsed: s.st.elapsed, startedAt: s.st.startedAt };
     try { localStorage.setItem(MOCK_KEY(s.mock.examId), JSON.stringify(out)); } catch (e) {}
   }
-  function fmtElapsed(sec) { return fmtTime(sec); }
   function answeredCount(st) { return Object.keys(st.answers || {}).filter((k) => String(st.answers[k] || '').trim() !== '').length; }
   function renderMockHome() {
     const stage = $('#mockStage'); if (!stage) return;
@@ -16624,23 +16721,29 @@ window.TARGET = {
   let formulaTab = 'memory';
   function renderFormulaTab() {
     const wrap = $('#formulaStage'); if (!wrap) return;
+    const kw = state.formulaSearch.trim().toLowerCase();
     $$('#formulaTabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === formulaTab));
     if (formulaTab === 'memory') {
       if (!MEMORY || (!MEMORY.chapters || !MEMORY.chapters.length) && !(MEMORY.global || []).length) { wrap.innerHTML = '<div class="card empty">方法卡生成中，稍后刷新；先看“公式速查”。</div>'; return; }
-      let html = '';
+      const matchCard = (c) => !kw || [c.title, c.hook, c.when, c.detail, c.example, c.trap].join(' ').toLowerCase().indexOf(kw) >= 0;
       const card = (c, i) => '<div class="mem-card"><h4>' + esc(c.title) + '</h4>' + (c.hook ? '<div class="mem-hook">' + rich(c.hook) + '</div>' : '') + (c.when ? '<div class="mem-when">看到：' + rich(c.when) + '</div>' : '') + (c.detail ? '<div class="mem-detail">' + rich(c.detail) + '</div>' : '') + (c.example ? '<div class="mem-detail" style="margin-top:4px"><b>例：</b>' + rich(c.example) + '</div>' : '') + (c.trap ? '<div class="mem-trap">易错：' + rich(c.trap) + '</div>' : '') + '</div>';
-      if (MEMORY.global && MEMORY.global.length) html += '<h3 style="font-family:var(--serif);font-size:1.05rem;margin:6px 0 6px">总纲口诀</h3><div class="mem-grid">' + MEMORY.global.map(card).join('') + '</div>';
-      (MEMORY.chapters || []).forEach((ch) => { if (!ch.cards || !ch.cards.length) return; html += '<details class="mem-ch"' + (ch.chapter === 1 ? ' open' : '') + '><summary>第' + ch.chapter + '章 ' + esc(ch.title) + ' <span class="muted">· ' + ch.cards.length + ' 张</span></summary><div class="mem-grid" style="margin-top:8px">' + ch.cards.map(card).join('') + '</div></details>'; });
-      if (MEMORY.examTips && MEMORY.examTips.length) html += '<div class="card" style="margin-top:12px"><h3 style="font-size:1rem">考场清单</h3><ul class="f-list">' + MEMORY.examTips.map((x) => '<li>' + rich(x) + '</li>').join('') + '</ul></div>';
+      let html = '';
+      const gl = (MEMORY.global || []).filter(matchCard);
+      if (gl.length) html += '<h3 style="font-family:var(--serif);font-size:1.05rem;margin:6px 0 6px">总纲口诀 <span class="muted" style="font-family:var(--sans);font-size:.7rem">' + (kw ? gl.length + ' 张命中' : gl.length + ' 张') + '</span></h3><div class="mem-grid">' + gl.map(card).join('') + '</div>';
+      (MEMORY.chapters || []).forEach((ch) => { const cards = (ch.cards || []).filter(matchCard); if (!cards.length) return; html += '<details class="mem-ch"' + ((ch.chapter === 1 || kw) ? ' open' : '') + '><summary>第' + ch.chapter + '章 ' + esc(ch.title) + ' <span class="muted">· ' + cards.length + ' 张' + (kw ? '命中' : '') + '</span></summary><div class="mem-grid" style="margin-top:8px">' + cards.map(card).join('') + '</div></details>'; });
+      if (MEMORY.examTips && MEMORY.examTips.length && !kw) html += '<div class="card" style="margin-top:12px"><h3 style="font-size:1rem">考场清单</h3><ul class="f-list">' + MEMORY.examTips.map((x) => '<li>' + rich(x) + '</li>').join('') + '</ul></div>';
+      if (kw && !html) html = '<div class="card empty">方法卡里没有匹配“' + esc(state.formulaSearch.trim()) + '”。<br>可切到「公式速查」搜，或清空搜索框。<br><button class="pill" style="margin-top:8px" onclick="app.clearFormulaSearch()">清除搜索</button></div>';
       wrap.innerHTML = html;
     } else if (formulaTab === 'formula') {
-      wrap.innerHTML = FORMULA.map((c) => '<div class="f-card"><h3>' + c.t + '</h3><ul class="f-list">' + c.f.map((x) => '<li><b>' + x[0] + '</b>：' + x[1] + '</li>').join('') + '</ul><div class="f-warn">' + c.w + '</div></div>').join('');
+      const cards = FORMULA.map((c) => { const hitTitle = kw && c.t.toLowerCase().indexOf(kw) >= 0; const items = hitTitle ? c.f : c.f.filter((x) => !kw || (x[0] + ' ' + x[1]).toLowerCase().indexOf(kw) >= 0); return !items.length ? '' : '<div class="f-card"><h3>' + c.t + '</h3><ul class="f-list">' + items.map((x) => '<li><b>' + x[0] + '</b>：' + x[1] + '</li>').join('') + '</ul><div class="f-warn">' + c.w + '</div></div>'; }).join('');
+      wrap.innerHTML = cards || '<div class="card empty">公式速查里没有匹配“' + esc(state.formulaSearch.trim()) + '”。<br><button class="pill" style="margin-top:8px" onclick="app.clearFormulaSearch()">清除搜索</button></div>';
     } else {
-      wrap.innerHTML = '<div class="f-card"><h3>90–100 分的时间与取舍</h3><ul class="f-list"><li><b>先拿稳</b>：选择/填空 35 分控制在 25–35 分钟；不会的标记跳过。</li><li><b>计算</b>：写“解”、关键等号、换元/分部/洛必达条件；结果错也有过程分。</li><li><b>证明</b>：先写条件和定理名；卡住时把“由零点定理/罗尔定理，存在…”和条件列出来。</li><li><b>检查</b>：定义域；$+C$；上下限；负号；回代；漏解/多解。</li><li><b>不要</b>：空着；跳步；$\\frac00$ 直接代入；忘验证定理条件；在难题上耗 20 分钟。</li></ul><div class="f-warn">“100 分”= 会做的题不丢分 + 不会的题拿步骤分；不是每道都完美。</div></div>' +
+      wrap.innerHTML = '<div class="f-card"><h3>90–100 分的时间与取舍</h3><ul class="f-list"><li><b>先拿稳</b>：选择/填空 35 分控制在 25–35 分钟；不会的标记跳过。</li><li><b>计算</b>：写“解”、关键等号、换元/分部/洛必达条件；结果错也有过程分。</li><li><b>证明</b>：先写条件和定理名；卡住时把“由零点定理/罗尔定理，存在…”和条件列出来。</li><li><b>检查</b>：定义域；$+C$；上下限；负号；回代；漏解/多解。</li><li><b>不要</b>：空着；跳步；$\frac00$ 直接代入；忘验证定理条件；在难题上耗 20 分钟。</li></ul><div class="f-warn">“100 分”= 会做的题不丢分 + 不会的题拿步骤分；不是每道都完美。</div></div>' +
         '<div class="f-card"><h3>考前 3 天冲刺表</h3><ul class="f-list"><li><b>D1</b>：Ch1+Ch2 选择/填空；计算只背“第一步+结论”；错题进本。</li><li><b>D2</b>：Ch3+Ch4 计算亲手写；Ch5 定积分重点题型。</li><li><b>D3</b>：混合卷 A 限时 120 分钟 → 复盘错题 → 方法卡/公式速查。</li><li><b>考前一晚</b>：只看“速记/易错/方法卡”，不再开新题。</li></ul></div>';
     }
     typeset(wrap);
   }
+  app.clearFormulaSearch = function () { state.formulaSearch = ''; const i = $('#formulaSearch'); if (i) i.value = ''; renderFormulaTab(); };
   $$('#formulaTabs button').forEach((b) => b.addEventListener('click', () => { formulaTab = b.dataset.tab; renderFormulaTab(); }));
 
   // ---------- pages ----------
@@ -16720,11 +16823,81 @@ if (!r) { if (typeof toast === 'function') toast('资料未内置，请用完整
 openSheet('<div class="sheet-title">' + esc(r.title) + '<button onclick="app.closeSheet()">关闭</button></div><div class="research-body">' + r.html + '</div>');
 };
 
+  app.exportWrongBook = function () {
+    const wrong = ALL.filter((q) => mastery(q.id) === 1);
+    const stars = ALL.filter((q) => isStar(q.id));
+    const notes = ALL.filter((q) => getNote(q.id));
+    let md = '# 高数速刷 · 错题本 / 收藏 / 笔记\n\n导出时间：' + new Date().toLocaleString('zh-CN') + '\n\n统计：错题 ' + wrong.length + ' · 收藏 ' + stars.length + ' · 有笔记 ' + notes.length + '\n\n';
+    const block = (title, arr, extra) => {
+      md += '## ' + title + '\n\n';
+      arr.forEach((q) => {
+        md += '### 第' + q.chapter + '章 ' + (q.chTitle || '') + ' · 第 ' + (q.label || q.no) + ' 题 · ' + (q.topic || q.kpName || '') + '\n\n';
+        md += '- 题干：' + String(q.stem || '').replace(/\n/g, ' ') + '\n';
+        md += '- 答案：' + String(q.answer || '') + '\n';
+        md += '- 速记：' + String(q.quick || q.keyPoint || '') + '\n';
+        if (extra) md += extra(q);
+        md += '\n';
+      });
+    };
+    block('错题（' + wrong.length + '）', wrong, (q) => (q.commonMistake ? '- 易错：' + q.commonMistake + '\n' : ''));
+    block('收藏（' + stars.length + '）', stars, (q) => '- 笔记：' + (getNote(q.id) || '（无）') + '\n');
+    const onlyNotes = notes.filter((q) => mastery(q.id) !== 1 && !isStar(q.id));
+    block('仅笔记（' + onlyNotes.length + '）', onlyNotes, (q) => '- 笔记：' + getNote(q.id) + '\n');
+    const text = md;
+    try {
+      const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = '高数速刷_错题本_' + dateStr(new Date()).replace(/-/g, '') + '.md';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast('已导出：错题 ' + wrong.length + ' · 收藏 ' + stars.length + ' · 笔记 ' + notes.length);
+    } catch (e) {
+      openSheet('<div class="sheet-title">错题本 Markdown<button onclick="app.closeSheet()">关闭</button></div><textarea class="backup-text" id="wbOut" readonly style="min-height:50vh">' + esc(text) + '</textarea>');
+    }
+  };
+
+  // ---------- global search ----------
+  let gTimer = null;
+  function gPlain(s) { return String(s == null ? '' : s).replace(/\$([^$]*)\$/g, '$1').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim(); }
+  function gSnippet(s, n) { const p = gPlain(s); const lim = n || 86; return esc(p.length > lim ? p.slice(0, lim) + '…' : p); }
+  function renderGlobalSearch(raw) {
+    const box = $('#gResults'); if (!box) return;
+    const kw = String(raw || '').trim();
+    if (!kw) { box.innerHTML = '<div class="muted" style="font-size:.78rem">输入关键词：可搜 139 道章节题 + ' + Object.keys(TQ_BY_ID).length + ' 道目标题 + 43 考点/变式 + 我的笔记。</div>'; return; }
+    const k = kw.toLowerCase();
+    const blocks = [];
+    const cq = ALL.filter((q) => [q.stem, q.answer, q.topic, q.keyPoint, q.kpName, q.kpAngle, q.secName, q.chTitle, getNote(q.id)].join(' ').toLowerCase().indexOf(k) >= 0);
+    if (cq.length) {
+      blocks.push('<div class="gs-sec">章节原题 <small>' + cq.length + '</small></div>' + cq.slice(0, 10).map((q) => '<button class="gs-row" onclick="app.closeSheet();app.openQ(\'' + q.id + '\')"><span class="gs-tag">第' + q.chapter + '章·' + esc(TYPE_LABEL[q.secType] || '题') + '</span><span class="gs-main">' + gSnippet(q.stem) + '<small>' + esc(q.topic || q.kpName || '') + (getNote(q.id) ? ' · 有笔记' : '') + '</small></span></button>').join('') + (cq.length > 10 ? '<div class="muted gs-more">还有 ' + (cq.length - 10) + ' 条，加关键词缩小范围</div>' : ''));
+    }
+    const tq = [];
+    TSTAGES.forEach((st) => (st.modules || []).forEach((m) => (m.qs || []).forEach((q) => { if ([q.stem, q.answer, q.source, q.trap, q.angle || '', (q.steps || []).join(' ')].join(' ').toLowerCase().indexOf(k) >= 0) tq.push({ q: q, st: st, m: m }); })));
+    if (tq.length) {
+      blocks.push('<div class="gs-sec">目标题库（考研/CMC/数三真题） <small>' + tq.length + '</small></div>' + tq.slice(0, 12).map((x) => '<button class="gs-row" onclick="app.openTargetQ(\'' + x.q.id + '\')"><span class="gs-tag">' + esc(String(x.q.source || '目标题').replace(/（.*$/, '').slice(0, 16)) + '</span><span class="gs-main">' + gSnippet(x.q.stem) + '<small>' + esc(x.st.title + ' · ' + x.m.name) + '</small></span></button>').join('') + (tq.length > 12 ? '<div class="muted gs-more">还有 ' + (tq.length - 12) + ' 条，可加年份/关键词缩小范围</div>' : ''));
+    }
+    const kp = KPS.filter((x) => [x.name, x.essence, (x.angles || []).join(' '), (x.questions || []).map((y) => y.angle).join(' '), (x.variants || []).map((v) => [v.stem, v.answer, v.angle, v.trap, v.exam || ''].join(' ')).join(' ')].join(' ').toLowerCase().indexOf(k) >= 0);
+    if (kp.length) {
+      blocks.push('<div class="gs-sec">考点 · 变式 <small>' + kp.length + '</small></div>' + kp.slice(0, 8).map((x) => '<button class="gs-row" onclick="app.openKp(\'' + x.id + '\')"><span class="gs-tag">第' + x.chapter + '章</span><span class="gs-main">' + esc(x.name) + '<small>' + ((x.questions || []).length) + ' 道原题 · ' + ((x.variants || []).length) + ' 道变式</small></span></button>').join(''));
+    }
+    box.innerHTML = blocks.length ? blocks.join('') : '<div class="muted" style="font-size:.8rem;padding:8px 0">没有找到“' + esc(kw) + '”。试试更短的关键词（如：极限、分部、变上限、中值、2019、概率）。</div>';
+  }
+  app.openGlobalSearch = function (q) {
+    openSheet('<div class="sheet-title">🔍 全局搜索<button onclick="app.closeSheet()">关闭</button></div>' +
+      '<input class="sheet-search" id="gSearch" type="search" placeholder="题干 / 答案 / 知识点 / 方法 / 变式 / 目标题…" value="' + esc(q || '') + '">' +
+      '<div id="gResults"></div>');
+    setTimeout(() => {
+      const i = $('#gSearch'); if (!i) return; i.focus();
+      i.addEventListener('input', () => { clearTimeout(gTimer); gTimer = setTimeout(() => renderGlobalSearch(i.value), 150); });
+      renderGlobalSearch(i.value);
+    }, 60);
+  };
+
 // ---------- backup / restore / reset ----------
   function ALL_FLASH_DONE(p) { p = p || state.progress; let n = 0; FLASH.forEach((c) => { if (p[c.id] === 2) n++; }); return n; }
   const BACKUP_APP = 'math-exam';
   const BACKUP_VER = 2;
-  const BACKUP_KEY_RE = /^he_math_(progress_v1|prefs_v1|game_v1|review_v1|diag_v1|mock_[A-Za-z0-9]+)$/;
+  const BACKUP_KEY_RE = /^he_math_(progress_v1|prefs_v1|game_v1|review_v1|diag_v1|marks_v1|mock_[A-Za-z0-9]+)$/;
   function backupKeys() {
     const keys = [];
     try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('he_math_') === 0) keys.push(k); } } catch (e) {}
@@ -16752,7 +16925,10 @@ openSheet('<div class="sheet-title">' + esc(r.title) + '<button onclick="app.clo
     let due = 0;
     ALL.forEach((q) => { if (p[q.id] === 1 || (rv[q.id] && rv[q.id].due && rv[q.id].due <= t)) due++; });
     const fl = ALL_FLASH_DONE(p);
-    return '已掌握 ' + done + '/' + ALL.length + ' 题 · 错题 ' + wrong + ' 题 · 待复习 ' + due + ' 题 · 闪卡 ' + fl + '/' + FLASH.length + ' · 已交模拟卷 ' + mocks + '/3';
+    const mk = (data && data[LS_MARKS]) || {};
+    const stars = ALL.filter((q) => mk[q.id] && mk[q.id].star).length;
+    const notes = ALL.filter((q) => mk[q.id] && mk[q.id].note).length;
+    return '已掌握 ' + done + '/' + ALL.length + ' 题 · 错题 ' + wrong + ' 题 · 待复习 ' + due + ' 题 · 收藏 ' + stars + ' · 笔记 ' + notes + ' · 闪卡 ' + fl + '/' + FLASH.length + ' · 已交模拟卷 ' + mocks + '/3';
   }
   function renderBackupSummary() {
     const el = $('#backupSummary'); if (!el) return;
@@ -16788,6 +16964,8 @@ openSheet('<div class="sheet-title">' + esc(r.title) + '<button onclick="app.clo
         const rv = {}; Object.keys(v).forEach((id) => { const r = v[id]; if (!r || typeof r !== 'object') return; if (!/^\d{4}-\d{2}-\d{2}$/.test(String(r.due || '')) || !/^\d{4}-\d{2}-\d{2}$/.test(String(r.last || ''))) return; rv[id] = { lv: Math.max(0, Math.min(6, Math.round(+r.lv || 0))), due: r.due, last: r.last }; }); data[k] = rv;
       } else if (k === LS_DIAG) {
         if (typeof v.total === 'number' && typeof v.correct === 'number' && v.chapters && typeof v.chapters === 'object') data[k] = v;
+      } else if (k === LS_MARKS) {
+        const mk = {}; Object.keys(v).forEach((id) => { const r = v[id]; if (!r || typeof r !== 'object') return; const o = {}; if (r.star) o.star = 1; if (typeof r.note === 'string' && r.note.trim()) o.note = r.note.slice(0, 4000); if (o.star || o.note) mk[id] = o; }); data[k] = mk;
       } else if (/^he_math_mock_/.test(k)) {
         if (!v.answers || typeof v.answers !== 'object' || Array.isArray(v.answers)) return;
         const ans = {}; Object.keys(v.answers).forEach((id) => { if (typeof v.answers[id] === 'string') ans[id] = v.answers[id].slice(0, 4000); });
@@ -16874,7 +17052,7 @@ openSheet('<div class="sheet-title">' + esc(r.title) + '<button onclick="app.clo
   };
 
 // ---------- init ----------
-  loadProgress(); loadPrefs(); loadGame(); loadReview(); loadDiag(); applyPrefs();
+  loadProgress(); loadPrefs(); loadGame(); loadReview(); loadDiag(); loadMarks(); applyPrefs();
   renderChapterChips(); applyFilters(false); practiceMeta(); updateStats(); renderFormulaTab();
   renderGameHUD(); renderGameMap(); renderBoostHome();
   const initial = (location.hash || '').replace('#', '');
