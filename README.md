@@ -133,3 +133,21 @@ $py='C:\Users\cgh38\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\py
 - **自动化验证**（headless Chrome，390×844）：**122/122 通过**，`pageErrors=0 consoleErrors=0`；覆盖刷题/筛选/答题卡/滑动、速查搜索+MathJax、方法卡/深色/字号、模拟 A 作答→退出→恢复→交卷→复盘上下题/滑动/标记、刷新持久化、导出（弹层 JSON / 下载文件一致 / 复制）、重置取消与确认、非法导入拒绝、粘贴导入、文件导入、设置恢复、单文件离线刷题与 MathJax 异步排版。
 - **回退**：改动前的 `app.js / app.css / index.html / build_single.py / README.md` 与旧单文件、旧 zip 备份在 `D:\Tools\backup\math_exam_20261225\`。
 - **GitHub Pages 线上版**：仓库 `cyj1978/math-sprint`，地址 `https://cyj1978.github.io/math-sprint/`（部署单文件构建为 `index.html` + README + `.nojekyll`，不含 60 页原卷图；线上 headless Chrome 回归 122/122，`pageErrors=0 consoleErrors=0`）。
+
+## 十二、考点·同考法变式 + 排版优化（2026-12-29）
+
+- **新增「考点·变式」页**（顶部/底部导航第 3 项，深链 `#kp=<id>`）：
+  - `knowledge.json`（源）/ `knowledge.js`（由 `build_knowledge.py` 生成）：**43 个考点、覆盖全部 139 道章节原题**（每题归入 1 个考点并标注「考法」）、**108 道同考点不同考法变式**（每考点 2~4 道，均为独立编写/换数据/换问法）。
+  - 每个考点卡：考查本质、常见考法标签、同考点原题列表（按考法列出，点击 `app.openQ(id)` 直接进入练习）、变式训练（先自己做 → 显示答案与解析：答案/步骤/易错/来源；可「✓ 我会了 / ✗ 加入错题」，进度存 progress `v:<varId>`，随备份导入导出）。支持章节筛选、搜索（考点/考法/题干/变式）、只看未掌握、卡片展开状态记忆。
+  - **985 名校期末参考**：20 道变式标注「985期末同款」，题型参考上海交通大学《高等数学A》、武汉大学《高等数学上A / 高等数学J / B1》、同济大学《高等数学（上）》、北京大学《高等数学上A》等近年期末公开试卷（如交大「变上限积分 + 等价无穷小」、武大「含 $x^2\\sin(1/x)$ 的可导求参 / 参数方程二阶导 / 区间再现」、同济「渐近线条数 / 罗尔构造辅助函数」、北大「$1^\\infty$ 反三角取对数」等）；**均为改编，不是原题照抄**，考点页底部有来源说明。
+  - **刷题页联动**：题目上方显示「考点 · 名称 / 同考点 n 题 · 变式 m 题」芯片（点击进考点页）与「考法」行（原 topic 正确渲染 LaTeX）；解析 tabs 新增「变式 n」：同考点其他原题（点击跳转）+ 本考点变式（展开答案、标记掌握/错题）。
+  - **计划页**：统计改为 章节题 139 / 考点 43 / 变式题 108 / 已刷 %；「手机怎么刷」新增同考点换考法步骤。
+- **排版修复**：
+  - 公式不再被裁切：`.step` flex 子项 `min-width:0;flex:1`，`.ans-pane/.method-card/...` 允许收缩换行，`mjx-container` 横向滚动兜底；多解长公式在 390px 下不再溢出卡片。
+  - 题卡 meta 精简（章/题型/题号/分值/状态），考点芯片与考法分行；长 topic 不再挤在 chip 里。
+  - 多解说明按「为什么想到 / 条件 / 易错 / 适用 / 参考」分行加标签，参考行弱化。
+  - 底部导航 7 项适配 390px；hero 四统计格；`line-break:strict` 减少中文标点行首。
+- **验证**：原回归 `%TEMP%\\opencode\\math-interact.mjs` 122/122 通过；新增 `%TEMP%\\opencode\\math-kp-test.mjs` 38/38 通过（考点页 43 卡/章节筛选/搜索命中 985/展开变式/MathJax 排版/标记写入 progress/同考点原题跳转/刷题页考点芯片/变式 tab/多解无裁切/深色/深链 `#kp=`、`#q=...&tab=variant`/单文件 43 考点与公式异步排版），`pageErrors=0 consoleErrors=0`。
+- **重建**：改 `knowledge.json` 后 `python build_knowledge.py` → `python build_single.py`；页面源仍是 `index.html/app.css/app.js`（`build_single.py` 已内联 `knowledge.js`）。
+- **回退**：改动前 `app.js/app.css/index.html/build_single.py/README.md` 与旧单文件/zip 在 `D:\\Tools\\backup\\math_exam_20261229\\`。
+- 单文件 `高数手机版.html` 2,797,051 字节（2026-12-29 20:30），已同步 `D:\\高数速刷\\高数一100分速刷_手机版.html`（同哈希）、`高数一100分速刷_手机版.zip`（862,122 字节，内含 `高数手机版.html`）与桌面。

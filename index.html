@@ -30,7 +30,7 @@ html[data-theme="dark"]{
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:var(--fs);scroll-behavior:smooth}
 html,body{max-width:100%;overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;line-break:strict;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;transition:.15s}
 button:active{transform:scale(.98)}
@@ -58,7 +58,7 @@ code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 
 
 /* bottom nav (mobile) */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;justify-content:space-around;align-items:flex-end;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:5px 4px calc(5px + var(--safe-b))}
-.bottomnav button{flex:1;border:0;background:transparent;padding:5px 2px 3px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:.65rem;line-height:1.2;min-width:0}
+.bottomnav button{flex:1;border:0;background:transparent;padding:5px 1px 3px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:.62rem;line-height:1.2;min-width:0}
 .bottomnav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bottomnav button.active{color:var(--accent);font-weight:700}
 .bottomnav button.active svg{stroke:var(--accent)}
@@ -77,7 +77,7 @@ main{max-width:940px;margin:0 auto;padding:16px 14px calc(96px + var(--safe-b));
 .lead{color:var(--muted);font-size:.95rem;margin:.4em 0}
 .hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
 .hero-actions button{padding:11px 16px;border-radius:13px;font-size:.95rem}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
 .hero-stats div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 4px}
 .hero-stats b{display:block;font-size:1.35rem;color:var(--accent);font-family:var(--serif)}
 .hero-stats span{font-size:.7rem;color:var(--muted)}
@@ -121,8 +121,14 @@ html[data-theme="dark"] .chip.active{background:var(--accent);color:#1b1308;bord
 .progress.thin{height:4px;margin-bottom:12px}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#e9b44c);border-radius:999px;transition:width .25s}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;box-shadow:var(--shadow);margin-bottom:12px;width:100%;overflow:hidden}
-.qmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.7rem;color:var(--muted);margin-bottom:10px}
-.qmeta .mchip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.qmeta{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:.67rem;color:var(--muted);margin-bottom:8px}
+.qmeta .mchip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:1px 7px;line-height:1.65}
+.qkp-row{margin:0 0 10px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.kp-chip{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;text-align:left;font-family:var(--sans);font-size:.76rem;line-height:1.5;padding:5px 10px;border-radius:12px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));color:var(--ink);max-width:100%}
+.kp-chip-k{font-size:.6rem;font-weight:800;color:var(--accent);letter-spacing:.05em;background:var(--card);border-radius:6px;padding:0 5px}
+.kp-chip-n{font-size:.68rem;color:var(--accent);font-weight:700;white-space:nowrap}
+.qtopic{font-size:.76rem;color:var(--muted);line-height:1.65;display:flex;gap:6px;align-items:baseline;max-width:100%}
+.qtopic>span{flex:0 0 auto;font-size:.62rem;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:0 5px;border-radius:5px}
 .qmeta .mchip.ch{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
 .qmeta .mchip.sc{background:var(--teal-soft);color:var(--teal);border-color:transparent}
 .qmeta .mchip.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
@@ -131,6 +137,7 @@ html[data-theme="dark"] .chip.active{background:var(--accent);color:#1b1308;bord
 .qstem p{margin:.15em 0}
 .qoptions{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0 2px}
 .opt{display:flex;gap:9px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:13px;font-size:.98rem;line-height:1.65;font-family:var(--serif);width:100%;min-height:46px;overflow-x:auto}
+.opt>span:last-child{min-width:0}
 .opt .k{flex:0 0 24px;height:24px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-family:var(--sans);font-size:.72rem;font-weight:700;margin-top:2px}
 .opt.selected{border-color:var(--accent);background:var(--accent-soft)}
 .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
@@ -144,7 +151,7 @@ html[data-theme="dark"] .chip.active{background:var(--accent);color:#1b1308;bord
 .qanswer{margin-top:12px;border-top:1px dashed var(--line2);padding-top:10px;animation:fade .18s ease}
 .ans-bar{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 28%,var(--line));border-radius:12px;padding:9px 12px;margin-bottom:8px;display:flex;gap:8px;align-items:baseline}
 .ans-bar .lbl{font-size:.68rem;color:var(--ok);font-weight:800;letter-spacing:.08em;flex:0 0 auto}
-.ans-bar .val{font-family:var(--serif);font-size:1rem;overflow-x:auto;font-weight:600}
+.ans-bar .val{font-family:var(--serif);font-size:1rem;overflow-x:auto;font-weight:600;flex:1;min-width:0}
 .seg{display:flex;gap:3px;background:var(--bg2);border-radius:12px;padding:3px;margin:8px 0;width:100%}
 .seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:7px 4px;font-size:.82rem;color:var(--muted);font-weight:600}
 .seg button.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow2)}
@@ -166,7 +173,11 @@ html[data-theme="dark"] .chip.active{background:var(--accent);color:#1b1308;bord
 .mtag.fast{background:var(--ok-soft);color:var(--ok)}
 .mtag.grad{background:#efe7ff;color:#6d28d9}
 html[data-theme="dark"] .mtag.grad{background:#241b3a;color:#c4b5fd}
-.method-note{font-size:.78rem;color:var(--muted);margin-top:4px;font-family:var(--sans)}
+.method-note{font-size:.78rem;color:var(--muted);margin-top:5px;font-family:var(--sans);line-height:1.7}
+.method-note .mn-row{margin:3px 0}
+.method-note .mn-row b{display:inline-block;color:var(--ink);font-weight:700;margin-right:3px;font-size:.72rem;background:var(--bg2);border-radius:5px;padding:0 5px}
+.method-note .mn-row.ref{font-size:.71rem;opacity:.85}
+.method-note .mn-row.ref b{background:transparent;color:var(--muted);padding:0;font-weight:600}
 .mtag.comp{background:#fde8ef;color:#be185d}
 html[data-theme="dark"] .mtag.comp{background:#321722;color:#f9a8d4}
 .best-box{background:linear-gradient(135deg,#fff6e6,#fdebd0);border:1px solid #f0cf9a;border-radius:11px;padding:9px 12px;font-family:var(--sans);font-size:.9rem;line-height:1.8;margin-bottom:8px}
@@ -195,7 +206,12 @@ html[data-theme="dark"] .grad-box b{color:#c4b5fd}
 .drill-box ul{padding-left:1.15em;margin:.25em 0 0}
 .drill-box li{margin:.28em 0}
 .ans-tabs{position:sticky;top:calc(50px + env(safe-area-inset-top,0px));z-index:5}
-.step{display:flex;gap:8px;margin:.38em 0}
+.ans-tabs button{font-size:.78rem;padding:7px 2px}
+.tab-n{font-size:.6rem;margin-left:3px;background:var(--accent);color:#fff;border-radius:999px;padding:0 4px;vertical-align:1px;font-weight:700}
+html[data-theme="dark"] .tab-n{color:#1b1308}
+.step{display:flex;gap:8px;margin:.38em 0;align-items:flex-start}
+.step>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.ans-pane,.ans-pane p,.ans-pane li,.quick-box,.trap-box,.memo-box,.deep-box,.best-box,.grad-box,.comp-box,.drill-box,.method-card,.qstem,.var-stem,.var-card,.kp-essence,.kp-q-angle{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .step b{flex:0 0 auto;font-family:var(--sans);font-size:.72rem;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 5px;height:fit-content;margin-top:.42em}
 .qfoot{margin-top:10px;display:flex;flex-direction:column;gap:7px;font-size:.84rem}
 .qfoot .key{background:var(--card2);border:1px dashed var(--line2);border-radius:10px;padding:7px 10px;line-height:1.75}
@@ -358,8 +374,66 @@ html[data-theme="dark"] .sheet-tabs button.active{color:#1b1308}
 .toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);font-size:.82rem;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:100;max-width:86vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* knowledge points: same KP, different angles + variants */
+.kp-tools{display:flex;gap:6px;margin-bottom:8px}
+.kp-tools input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 11px;font-size:.86rem}
+.kp-tools .pill{flex:0 0 auto}
+.kp-tools .pill.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+html[data-theme="dark"] .kp-tools .pill.active{color:#1b1308}
+.kp-stats{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:.73rem;color:var(--muted);margin:0 0 10px}
+.kp-stats b{color:var(--accent)}
+.kp-card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;box-shadow:var(--shadow2);overflow:hidden;scroll-margin-top:76px}
+.kp-card>summary{list-style:none;cursor:pointer;padding:11px 13px;display:block}
+.kp-card>summary::-webkit-details-marker{display:none}
+.kp-head{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.kp-title{font-family:var(--serif);font-size:1rem;font-weight:700;line-height:1.45;min-width:0}
+.kp-prog{flex:0 0 auto;font-size:.68rem;color:var(--accent);font-weight:700;white-space:nowrap}
+.kp-sub{font-size:.69rem;color:var(--muted);margin-top:2px}
+.kp-bar{height:4px;background:var(--bg2);border-radius:999px;overflow:hidden;margin-top:6px}
+.kp-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--accent));border-radius:999px}
+.kp-card[open]>summary{border-bottom:1px dashed var(--line)}
+.kp-body{padding:10px 13px 13px;animation:fade .16s ease}
+.kp-essence{background:var(--card2);border-left:3px solid var(--teal);border-radius:9px;padding:8px 11px;font-size:.84rem;line-height:1.78;margin-bottom:8px;font-family:var(--serif)}
+.kp-essence b,.kp-angles b{font-family:var(--sans);color:var(--teal);font-size:.7rem;margin-right:4px;letter-spacing:.04em}
+.kp-angles{font-size:.78rem;line-height:1.9;margin-bottom:6px;color:var(--muted)}
+.angle-tag{display:inline-block;font-size:.68rem;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 3px 2px 0;line-height:1.55;font-family:var(--sans)}
+.kp-rel-t{font-size:.75rem;font-weight:700;color:var(--accent);margin:12px 0 6px;display:flex;align-items:center;gap:6px}
+.kp-rel-t::before{content:'';width:3px;height:12px;border-radius:2px;background:var(--accent)}
+.kp-qlist{display:flex;flex-direction:column;gap:6px}
+.kp-qrow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px;border-radius:11px;background:var(--card2);border:1px solid var(--line);font-size:.82rem;line-height:1.55}
+.kp-q-angle{flex:1;font-family:var(--serif)}
+.kp-q-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.kp-q-meta{font-size:.64rem;color:var(--muted);white-space:nowrap}
+.qstatus{font-size:.62rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.qstatus.ok{color:var(--ok)} .qstatus.bad{color:var(--bad)}
+.var-card{border:1px solid var(--line);border-radius:13px;background:var(--card2);padding:10px 11px;margin-bottom:8px}
+.var-card.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:var(--ok-soft)}
+.var-card.wrong{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.var-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+.vtag{font-size:.62rem;font-weight:800;padding:1px 7px;border-radius:999px;letter-spacing:.03em;white-space:nowrap}
+.vtag.type{background:var(--ink);color:var(--bg)}
+.vtag.angle{background:var(--accent-soft);color:var(--accent)}
+.vtag.exam{background:#eef2ff;color:#4338ca}
+html[data-theme="dark"] .vtag.exam{background:#1e1b3a;color:#c7d2fe}
+.vtag.st{display:none}
+.var-card.done .vtag.st.ok{display:inline-block;background:var(--ok-soft);color:var(--ok)}
+.var-card.wrong .vtag.st.bad{display:inline-block;background:var(--bad-soft);color:var(--bad)}
+.var-stem{font-family:var(--serif);font-size:.95rem;line-height:1.85;margin:4px 0 8px}
+.var-actions{display:flex;gap:6px;flex-wrap:wrap}
+.var-actions button{font-size:.74rem;padding:6px 9px;border-radius:9px}
+.var-toggle{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+html[data-theme="dark"] .var-toggle{color:#1b1308}
+.var-mark.ok{color:var(--ok)} .var-mark.bad{color:var(--bad)}
+.var-mark.on{font-weight:800;box-shadow:inset 0 0 0 1.5px currentColor}
+.var-body{margin-top:9px;border-top:1px dashed var(--line2);padding-top:9px;animation:fade .16s ease}
+.vsrc{font-size:.68rem;color:var(--muted);margin-top:7px;line-height:1.6}
+.kp-src{margin-top:12px}
+.ans-pane .kp-qlist{margin:0 0 4px}
+.ans-pane .kp-rel-t{font-family:var(--sans)}
+.ans-pane .var-stem{overflow-x:auto}
+
 /* math */
-mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:1px 0}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:1px 0;vertical-align:middle}
 mjx-container[display="true"]{margin:.3em 0!important}
 
 /* tablets/desktop */
@@ -400,7 +474,7 @@ mjx-container[display="true"]{margin:.3em 0!important}
   .mem-grid{grid-template-columns:repeat(3,1fr)}
   .hero{padding:30px 30px}
   .hero h1{font-size:2.4rem}
-  .hero-stats{max-width:360px}
+  .hero-stats{max-width:460px}
   .qcard{padding:22px 24px}
   .qstem{font-size:1.12rem}
   .answers-top{max-width:560px}
@@ -434,6 +508,7 @@ window.MathJax = {
   <nav class="topnav" id="topnav">
     <button data-view="plan" class="active">计划</button>
     <button data-view="practice">章节刷题</button>
+    <button data-view="kp">考点·变式</button>
     <button data-view="mock">混合模拟</button>
     <button data-view="answers">答案速查</button>
     <button data-view="formula">方法·公式</button>
@@ -452,14 +527,16 @@ window.MathJax = {
   <div class="hero">
     <div class="eyebrow">2026–2027 第一学期 · 高等数学(一)</div>
     <h1>不打印，手机也能<br><em>把 5 章刷到 100 分</em></h1>
-    <p class="lead">原卷 5 章 139 题 + 官方答案解析全部保留；另加 <b>3 套跨章混合模拟卷</b>（改数据、换函数，不是原题）。一题一屏、左右滑动、<b>速记 / 详解 / 易错</b> 三段解析，站着、躺着、通勤都能刷。</p>
+    <p class="lead">原卷 5 章 139 题 + 官方答案解析全部保留；按 <b>考点</b> 归类并配 <b>同知识点不同考法</b> 变式（含 985 名校近年期末题型改编）；另加 <b>3 套跨章混合模拟卷</b>（改数据、换函数，不是原题）。一题一屏、左右滑动、<b>速记 / 多解 / 详解 / 易错 / 变式</b> 分层解析。</p>
     <div class="hero-actions">
       <button class="primary" onclick="switchView('practice')">开始章节刷题 →</button>
+      <button class="ghost" onclick="switchView('kp')">按考点刷同考法变式</button>
       <button class="ghost" onclick="switchView('mock')">做混合模拟卷</button>
     </div>
     <div class="hero-stats">
       <div><b id="statTotal">—</b><span>章节题</span></div>
-      <div><b>3</b><span>混合卷</span></div>
+      <div><b id="statKp">—</b><span>考点</span></div>
+      <div><b id="statVar">—</b><span>变式题</span></div>
       <div><b id="statMy">0%</b><span>已刷</span></div>
     </div>
   </div>
@@ -471,6 +548,7 @@ window.MathJax = {
       <li><b>先做</b>：选择题直接点选项；填空/计算在纸上或心里写，再点 <b>显示答案</b>（也可左右滑动切题）。</li>
       <li><b>看解析</b>：先 <b>速记</b>（一句话/口诀）→ 有内容才出现 <b>多解</b>（标准 + 速解/考研/文献）→ <b>详解</b>（标准步骤）→ <b>易错</b>（坑点/记忆点）。</li>
       <li><b>标记</b>：会 → <b>我掌握了</b>；不会/做错 → <b>加入错题</b>。第二天只刷错题。</li>
+      <li><b>同考点换考法</b>：点底部 <b>考点·变式</b>，或题目上方「考点」芯片 / 解析区「变式」页：看同一考点的原题考法对比 + 变式训练（标注「985期末同款」为名校近年期末题型改编）。</li>
     </ol>
     <p class="muted">屏幕底部有固定导航；题号按钮打开“答题卡”；右上角 A−/A+ 调字号，🌙 切深色。进度保存在本机浏览器。</p>
   </div>
@@ -565,6 +643,18 @@ window.MathJax = {
   <div id="practiceStage"></div>
 </section>
 
+<!-- ========== 考点·变式 ========== -->
+<section class="view" id="view-kp">
+  <div class="section-head">
+    <div><h2>考点 · 同知识点不同考法</h2><p class="muted">139 道章节原题按考点归类；每个考点列出「同考点不同考法」原题对比 + 变式训练。标注「985期末同款」为名校近年《高等数学（上）》期末题型改编（非原题照抄）。</p></div>
+  </div>
+  <div class="chapter-scroll" id="kpChips"></div>
+  <div class="kp-tools"><input id="kpSearch" type="search" placeholder="搜索考点 / 考法 / 题干关键词…"><button class="pill" id="kpTodoBtn">只看未掌握</button></div>
+  <div class="kp-stats" id="kpStats"></div>
+  <div id="kpStage"></div>
+  <div class="card note-card kp-src"><b>名校期末参考：</b>标注「985期末同款」的题目，题型参考上海交通大学《高等数学A》、武汉大学《高等数学上A / 高等数学J / B1》、同济大学《高等数学（上）》、北京大学《高等数学上A》、华中科技大学、哈尔滨工业大学等近年期末考试公开资料；均已改动数据/表述为原创改编，仅作高频考法与难度参考，不保证押题。</div>
+</section>
+
 <!-- ========== 混合模拟 ========== -->
 <section class="view" id="view-mock">
   <div id="mockStage"></div>
@@ -605,6 +695,7 @@ window.MathJax = {
 <nav class="bottomnav" id="bottomNav" aria-label="主导航">
   <button data-view="plan" class="active"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM8 3v4M16 3v4M4 10h16"/></svg><span>计划</span></button>
   <button data-view="practice"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span>刷题</span></button>
+  <button data-view="kp"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.5 7.8l3.2 8M16.5 7.8l-3.2 8M8.2 6h7.6"/></svg><span>考点</span></button>
   <button data-view="mock"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>模拟</span></button>
   <button data-view="answers"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>速查</span></button>
   <button data-view="formula"><svg viewBox="0 0 24 24"><path d="M5 5h14M7 5l4 7-4 7M13 12h6M15 9v6"/></svg><span>方法</span></button>
@@ -6557,6 +6648,2606 @@ window.EXTRA = {
 };
 
 </script>
+<script>
+/* auto-generated by build_knowledge.py; do not edit by hand */
+window.KNOWLEDGE = {
+ "generatedAt": "2026-12-29T20:29:52",
+ "kps": [
+  {
+   "id": "k1-defined",
+   "chapter": 1,
+   "name": "函数的概念与定义域",
+   "essence": "定义域盯三处：分母 $\\ne 0$、偶次根式 $\\ge 0$、对数真数 $>0$；抽象函数 $f(g(x))$ 的定义域是让 $g(x)$ 落在 $f$ 的定义域内。",
+   "angles": [
+    "具体解析式求定义域",
+    "抽象函数复合定义域"
+   ],
+   "questions": [
+    {
+     "id": "ch1-s0-q0",
+     "angle": "具体解析式：对数真数>0 + 分母根式>0"
+    },
+    {
+     "id": "ch1-s1-q0",
+     "angle": "抽象函数：$f(\\ln x)$ 中 $\\ln x\\in[0,1]$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k1-defined-v1",
+     "angle": "具体解析式：三条件同时满足",
+     "type": "填空",
+     "stem": "函数 $f(x)=\\dfrac{\\sqrt{x+2}}{\\ln(3-x)}$ 的定义域为 ______.",
+     "answer": "$[-2,2)\\cup(2,3)$",
+     "steps": [
+      "根式：$x+2\\ge 0\\Rightarrow x\\ge -2$；对数：$3-x>0\\Rightarrow x<3$。",
+      "分母 $\\ln(3-x)\\ne 0\\Rightarrow 3-x\\ne 1\\Rightarrow x\\ne 2$。",
+      "取交集：$[-2,2)\\cup(2,3)$。"
+     ],
+     "trap": "别漏分母 $\\ln(3-x)\\ne0$ 带来的 $x\\ne2$。"
+    },
+    {
+     "id": "k1-defined-v2",
+     "angle": "抽象函数：已知 $f$ 定义域反求复合函数",
+     "type": "填空",
+     "stem": "设 $f(x)$ 的定义域为 $[-1,2]$，则 $f(2x+1)$ 的定义域为 ______.",
+     "answer": "$[-1,\\tfrac12]$",
+     "steps": [
+      "$-1\\le 2x+1\\le 2$。",
+      "$-2\\le 2x\\le 1\\Rightarrow -1\\le x\\le \\tfrac12$。"
+     ],
+     "trap": "定义域永远指自变量 $x$ 的范围，不是 $2x+1$ 的范围。"
+    }
+   ]
+  },
+  {
+   "id": "k1-piecewise",
+   "chapter": 1,
+   "name": "分段函数求值与复合函数分解",
+   "essence": "分段函数先看自变量落在哪一段，再代入对应表达式；复合函数分解由外到内拆成基本初等函数。",
+   "angles": [
+    "分段函数求复合值",
+    "复合函数分解"
+   ],
+   "questions": [
+    {
+     "id": "ch1-s0-q1",
+     "angle": "分段求值：由内向外逐层代入"
+    },
+    {
+     "id": "ch1-s1-q1",
+     "angle": "复合函数分解：外层 + 内层"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k1-piecewise-v1",
+     "angle": "分段函数：由内向外两层代入",
+     "type": "填空",
+     "stem": "设 $f(x)=\\begin{cases}x+1, & x\\ge 0,\\\\ x^2, & x<0,\\end{cases}$ 则 $f(f(-2))=$ ______.",
+     "answer": "$5$",
+     "steps": [
+      "内层：$-2<0$，$f(-2)=(-2)^2=4$。",
+      "外层：$4\\ge0$，$f(4)=4+1=5$。"
+     ],
+     "trap": "先算内层，再判断外层用哪一段。"
+    },
+    {
+     "id": "k1-piecewise-v2",
+     "angle": "复合函数分解（由外到内）",
+     "type": "填空",
+     "stem": "函数 $y=\\ln(1+x^2)$ 是由 ______ 复合而成的.",
+     "answer": "$y=\\ln u,\\ u=1+x^2$",
+     "steps": [
+      "外层 $y=\\ln u$；内层 $u=1+x^2$。"
+     ],
+     "trap": "内层要写成基本初等函数 $u=1+x^2$，不能再含复合结构。"
+    }
+   ]
+  },
+  {
+   "id": "k1-infinitesimal",
+   "chapter": 1,
+   "name": "无穷小的比较与等价无穷小",
+   "essence": "$x\\to0$ 时看两个无穷小比值的极限：$0$ 高阶、$\\infty$ 低阶、$c\\ne0$ 同阶、$1$ 等价；等价替换只能用在乘除因子上，和差要先变形。",
+   "angles": [
+    "同阶/等价无穷小判定",
+    "由极限值反求参数",
+    "直接替换求极限",
+    "和差型：先提公因式再替换",
+    "变上限积分+等价无穷小（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch1-s0-q2",
+     "angle": "概念：同阶无穷小判定"
+    },
+    {
+     "id": "ch1-s0-q4",
+     "angle": "反求参数：由极限值定 $a$"
+    },
+    {
+     "id": "ch1-s1-q4",
+     "angle": "直接替换：$\\ln(1+3x)\\sim 3x$"
+    },
+    {
+     "id": "ch1-s2-q0",
+     "angle": "和差型：$\\tan x-\\sin x$ 先提公因式"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k1-infinitesimal-v1",
+     "angle": "由等价关系反求参数",
+     "type": "填空",
+     "stem": "当 $x\\to 0$ 时，$1-\\cos x$ 与 $ax^2$ 是等价无穷小，则 $a=$ ______.",
+     "answer": "$\\dfrac12$",
+     "steps": [
+      "$1-\\cos x\\sim \\dfrac{x^2}{2}$。",
+      "与 $ax^2$ 等价 $\\Rightarrow a=\\dfrac12$。"
+     ],
+     "trap": "$1-\\cos x\\sim \\frac{x^2}{2}$，不是 $x^2$。"
+    },
+    {
+     "id": "k1-infinitesimal-v2",
+     "angle": "和差型极限：提公因式后用等价",
+     "type": "计算",
+     "stem": "求极限 $\\lim\\limits_{x\\to0}\\dfrac{\\sin x-x\\cos x}{x^3}$.",
+     "answer": "$\\dfrac13$",
+     "steps": [
+      "提 $\\cos x$：$\\sin x-x\\cos x=\\cos x(\\tan x-x)$。",
+      "$\\tan x=x+\\frac{x^3}{3}+o(x^3)$，故 $\\tan x-x\\sim \\frac{x^3}{3}$。",
+      "原式 $=\\lim\\limits\\frac{\\cos x\\cdot\\frac{x^3}{3}}{x^3}=\\frac13$。"
+     ],
+     "trap": "和差不能直接换 $\\sin x\\sim x$，否则得 $0$。"
+    },
+    {
+     "id": "k1-infinitesimal-v3",
+     "angle": "直接替换：一次式系数配平",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{x\\to 0}\\dfrac{e^{2x}-1}{\\sin 3x}=$ ______.",
+     "answer": "$\\dfrac23$",
+     "steps": [
+      "$e^{2x}-1\\sim 2x$，$\\sin 3x\\sim 3x$。",
+      "原式 $=\\dfrac{2x}{3x}=\\dfrac23$。"
+     ],
+     "trap": "$e^{2x}-1\\sim 2x$，系数 $2$ 不能丢。"
+    },
+    {
+     "id": "k1-infinitesimal-v4",
+     "angle": "变上限积分+等价无穷小（名校真题风格）",
+     "type": "选择",
+     "exam": "上海交通大学《高等数学A》第一学期期末（2025）题型改编",
+     "stem": "设 $f(x)=\\int_0^{\\sin x} x\\sin(t^2)\\,dt$，当 $x\\to0$ 时 $f(x)$ 与 $\\alpha x^\\beta$ 是等价无穷小，则（ ）.<br>A. $\\alpha=\\frac13,\\ \\beta=3$　B. $\\alpha=\\frac13,\\ \\beta=4$　C. $\\alpha=\\frac14,\\ \\beta=3$　D. $\\alpha=\\frac14,\\ \\beta=4$",
+     "answer": "B（$\\alpha=\\dfrac13,\\ \\beta=4$）",
+     "steps": [
+      "$x$ 与积分变量 $t$ 无关，先提出：$f(x)=x\\int_0^{\\sin x}\\sin(t^2)\\,dt$。",
+      "$t\\to0$ 时 $\\sin(t^2)\\sim t^2$，故 $\\int_0^{\\sin x}\\sin(t^2)\\,dt\\sim\\int_0^{\\sin x}t^2dt=\\dfrac{\\sin^3x}{3}\\sim\\dfrac{x^3}{3}$。",
+      "$f(x)\\sim x\\cdot\\dfrac{x^3}{3}=\\dfrac13x^4$，选 B。"
+     ],
+     "trap": "积分上限是 $\\sin x$，先用 $\\sin x\\sim x$；提出 $x$ 后阶数要再加 $1$。"
+    }
+   ]
+  },
+  {
+   "id": "k1-important",
+   "chapter": 1,
+   "name": "重要极限与结构变形",
+   "essence": "两个重要极限：$\\lim_{x\\to0}\\frac{\\sin x}{x}=1$、$\\lim_{x\\to\\infty}(1+\\frac1x)^x=e$；关键是凑成标准结构，$1^\\infty$ 型配指数倒数。",
+   "angles": [
+    "$1^\\infty$ 型：凑 $(1+u)^{1/u}$",
+    "$\\sin u/u$ 结构：系数配平",
+    "$x\\cot x$：化 $\\sin/\\cos$ 再凑"
+   ],
+   "questions": [
+    {
+     "id": "ch1-s0-q6",
+     "angle": "$1^\\infty$ 型：$(1-x)^{1/x}$"
+    },
+    {
+     "id": "ch1-s2-q1",
+     "angle": "$\\sin u/u$：$\\sin2x/\\sin5x$"
+    },
+    {
+     "id": "ch1-s2-q3",
+     "angle": "$x\\cot x$：化为 $\\cos x\\cdot(x/\\sin x)$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k1-important-v1",
+     "angle": "$1^\\infty$ 型：指数凑倒数",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{x\\to 0}(1+2x)^{\\frac1x}=$ ______.",
+     "answer": "$e^2$",
+     "steps": [
+      "$(1+2x)^{\\frac1x}=[(1+2x)^{\\frac1{2x}}]^2$。",
+      "内层极限为 $e$，故原式 $=e^2$。"
+     ],
+     "trap": "指数配的是 $\\frac1{2x}$，最后还要平方。"
+    },
+    {
+     "id": "k1-important-v2",
+     "angle": "$\\sin u/u$：先化系数再约分",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{x\\to0}\\dfrac{\\sin 3x}{\\tan 5x}=$ ______.",
+     "answer": "$\\dfrac35$",
+     "steps": [
+      "$\\sin 3x\\sim 3x$，$\\tan 5x\\sim 5x$（$x\\to0$）。",
+      "原式 $=\\dfrac{3x}{5x}=\\dfrac35$。"
+     ],
+     "trap": "等价替换只用于乘除因子；这里是整体比值，可直接替换。"
+    },
+    {
+     "id": "k1-important-v3",
+     "angle": "$1^\\infty$ 型：负号与倒数",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{x\\to\\infty}\\left(1-\\dfrac1x\\right)^x=$ ______.",
+     "answer": "$e^{-1}$",
+     "steps": [
+      "写成 $(1+\\frac{-1}{x})^x$，令 $u=-x$，则 $(1+\\frac1u)^{-u}$。",
+      "$\\to e^{-1}$。"
+     ],
+     "trap": "底数必须写成 $1+u$，这里 $u=-\\frac1x$。"
+    }
+   ]
+  },
+  {
+   "id": "k1-concept",
+   "chapter": 1,
+   "name": "极限概念：左右极限与间断点",
+   "essence": "极限存在 $\\Leftrightarrow$ 左右极限存在且相等；极限存在 $\\Rightarrow$ 局部有界，但局部有界推不出极限存在；分段点、绝对值、分母零点要分左右/判间断点类型。",
+   "angles": [
+    "左右极限：含 $|x|$ 的极限",
+    "概念辨析：有界与极限存在的关系",
+    "间断点类型判定（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch1-s0-q5",
+     "angle": "左右极限：$\\sin x/|x|$ 在 $0$ 两侧异号"
+    },
+    {
+     "id": "ch1-s0-q8",
+     "angle": "概念：局部有界是必要不充分条件"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k1-concept-v1",
+     "angle": "左右极限：绝对值函数",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{x\\to0}\\dfrac{|\\sin x|}{x}=$ ______（填“存在”或“不存在”）.",
+     "answer": "不存在",
+     "steps": [
+      "右极限：$\\frac{\\sin x}{x}\\to1$。",
+      "左极限：$\\frac{-\\sin x}{x}\\to-1$。",
+      "左右不等，极限不存在。"
+     ],
+     "trap": "绝对值在 $0$ 处要分左右极限。"
+    },
+    {
+     "id": "k1-concept-v2",
+     "angle": "概念：有界不一定极限存在",
+     "type": "填空",
+     "stem": "函数 $f(x)=\\sin\\dfrac1x$ 在 $x=0$ 的去心邻域内有界，但 $\\lim\\limits_{x\\to0}\\sin\\dfrac1x$ ______（填“存在”或“不存在”）.",
+     "answer": "不存在",
+     "steps": [
+      "$|\\sin\\frac1x|\\le1$，故有界。",
+      "取 $x_n=\\frac1{2n\\pi+\\pi/2}\\to0$，$f(x_n)\\to1$；取 $x_n'=\\frac1{n\\pi}\\to0$，$f(x_n')\\to0$。不同子列极限不同，故不存在。"
+     ],
+     "trap": "有界只是极限存在的必要条件，不是充分条件。"
+    },
+    {
+     "id": "k1-concept-v3",
+     "angle": "间断点类型：可去与无穷",
+     "type": "填空",
+     "exam": "武汉大学《高等数学上A》2024-2025 期末题型改编",
+     "stem": "函数 $f(x)=\\dfrac{x^2-1}{x^2-3x+2}$ 的间断点为 $x=1$（______间断点）和 $x=2$（______间断点）.",
+     "answer": "可去；无穷",
+     "steps": [
+      "因式分解：$f(x)=\\frac{(x-1)(x+1)}{(x-1)(x-2)}=\\frac{x+1}{x-2}$（$x\\ne1$）。",
+      "$x\\to1$ 时 $f\\to\\frac{2}{-1}=-2$，极限存在但 $x=1$ 无定义 $\\Rightarrow$ 可去间断点。",
+      "$x\\to2$ 时 $f\\to\\infty$ $\\Rightarrow$ 无穷间断点。"
+     ],
+     "trap": "先约去零因子再判极限；可去间断点极限存在。"
+    }
+   ]
+  },
+  {
+   "id": "k1-rational",
+   "chapter": 1,
+   "name": "根式有理化与有理分式极限",
+   "essence": "$\\infty-\\infty$ 型根式差用分子有理化（乘共轭）；有理分式 $x\\to\\infty$ 看最高次项系数比；$x\\to$ 有限点先约去零因子。",
+   "angles": [
+    "$\\infty-\\infty$ 根式差：有理化",
+    "$x\\to0$ 根式差：有理化",
+    "有理分式 $\\infty/\\infty$：最高次项系数比"
+   ],
+   "questions": [
+    {
+     "id": "ch1-s0-q9",
+     "angle": "$\\infty-\\infty$：$x(\\sqrt{x^2+1}-x)$ 有理化"
+    },
+    {
+     "id": "ch1-s1-q3",
+     "angle": "有理分式反求参数：$\\frac{ax-1}{2x+1}\\to4$"
+    },
+    {
+     "id": "ch1-s2-q4",
+     "angle": "$\\infty-\\infty$：$\\sqrt{x^2+x}-\\sqrt{x^2-x}$"
+    },
+    {
+     "id": "ch1-s2-q5",
+     "angle": "$x\\to0$：$\\sqrt{1+x}-\\sqrt{1-x}$ 有理化"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k1-rational-v1",
+     "angle": "$\\infty-\\infty$：提出 $x$ 后有理化",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{x\\to+\\infty}x\\left(\\sqrt{x^2+4}-x\\right)=$ ______.",
+     "answer": "$2$",
+     "steps": [
+      "有理化：$x\\cdot\\frac{4}{\\sqrt{x^2+4}+x}$。",
+      "$x>0$ 时 $=\\frac{4x}{x(\\sqrt{1+4/x^2}+1)}\\to\\frac42=2$。"
+     ],
+     "trap": "$\\sqrt{x^2+4}=x\\sqrt{1+4/x^2}$ 只在 $x>0$ 时成立（题目是 $+\\infty$）。"
+    },
+    {
+     "id": "k1-rational-v2",
+     "angle": "有理分式：由极限值反求参数",
+     "type": "填空",
+     "stem": "若 $\\lim\\limits_{x\\to\\infty}\\dfrac{ax^2+3}{x^2+2x-1}=2$，则 $a=$ ______.",
+     "answer": "$2$",
+     "steps": [
+      "分子分母同除 $x^2$：$\\frac{a+3/x^2}{1+2/x-1/x^2}\\to a$。",
+      "由 $a=2$。"
+     ],
+     "trap": "看最高次项系数比即可。"
+    }
+   ]
+  },
+  {
+   "id": "k1-seqs",
+   "chapter": 1,
+   "name": "数列极限与求和技巧",
+   "essence": "数列先化简再求极限：裂项相消、先求和（等差/等比）再取极限；$n\\to\\infty$ 时抓最高阶。",
+   "angles": [
+    "裂项相消：$\\frac1{k(k+1)}$",
+    "先求和再求极限：$1+2+\\cdots+n$"
+   ],
+   "questions": [
+    {
+     "id": "ch1-s0-q3",
+     "angle": "裂项相消：$\\sum\\frac1{k(k+1)}$"
+    },
+    {
+     "id": "ch1-s2-q2",
+     "angle": "先求和：$\\frac{\\sum k}{n^2}$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k1-seqs-v1",
+     "angle": "裂项相消：$\\frac1{(2k-1)(2k+1)}$",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{n\\to\\infty}\\left(\\frac1{1\\cdot3}+\\frac1{3\\cdot5}+\\cdots+\\frac1{(2n-1)(2n+1)}\\right)=$ ______.",
+     "answer": "$\\dfrac12$",
+     "steps": [
+      "$\\frac1{(2k-1)(2k+1)}=\\frac12\\left(\\frac1{2k-1}-\\frac1{2k+1}\\right)$。",
+      "前 $n$ 项和 $=\\frac12\\left(1-\\frac1{2n+1}\\right)\\to\\frac12$。"
+     ],
+     "trap": "裂项系数是 $\\frac12$，别丢。"
+    },
+    {
+     "id": "k1-seqs-v2",
+     "angle": "先求和：等比数列",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{n\\to\\infty}\\left(\\frac12+\\frac14+\\cdots+\\frac1{2^n}\\right)=$ ______.",
+     "answer": "$1$",
+     "steps": [
+      "等比求和：$S_n=\\frac{\\frac12(1-\\frac1{2^n})}{1-\\frac12}=1-\\frac1{2^n}$。",
+      "$n\\to\\infty$ 时 $S_n\\to1$。"
+     ],
+     "trap": "无穷项相加要先求有限和再取极限，不能逐项取极限。"
+    }
+   ]
+  },
+  {
+   "id": "k1-continuity",
+   "chapter": 1,
+   "name": "分段函数在分段点的连续性",
+   "essence": "连续 $\\Leftrightarrow$ 左极限 $=$ 右极限 $=$ 函数值；求参数时分别算左右极限，再令它们相等。",
+   "angles": [
+    "判断分段点连续性类型",
+    "已知连续求参数（左右极限相等）",
+    "两侧含参数 $a$ 的连续性"
+   ],
+   "questions": [
+    {
+     "id": "ch1-s0-q7",
+     "angle": "判断：左极限含 $\\sin\frac1x$ 有界项"
+    },
+    {
+     "id": "ch1-s1-q2",
+     "angle": "求参数 $k$：左极限 $=$ 右函数值"
+    },
+    {
+     "id": "ch1-s3-q0",
+     "angle": "两侧含参数 $a$：$x\\to0^+$ 与 $x\\to0^-$ 相等"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k1-continuity-v1",
+     "angle": "已知连续求参数：极限 $=$ 函数值",
+     "type": "填空",
+     "stem": "设 $f(x)=\\begin{cases}\\dfrac{\\sin 2x}{x}, & x\\ne0,\\\\ a, & x=0\\end{cases}$ 在 $x=0$ 处连续，则 $a=$ ______.",
+     "answer": "$2$",
+     "steps": [
+      "$\\lim\\limits_{x\\to0}\\frac{\\sin2x}{x}=2$。",
+      "连续要求 $a=f(0)=\\lim\\limits_{x\\to0}f(x)=2$。"
+     ],
+     "trap": "$\\frac{\\sin2x}{x}\\to2$ 不是 $1$。"
+    },
+    {
+     "id": "k1-continuity-v2",
+     "angle": "已知连续求参数：二阶无穷小",
+     "type": "填空",
+     "stem": "设 $f(x)=\\begin{cases}\\dfrac{1-\\cos x}{x^2}, & x\\ne0,\\\\ a, & x=0\\end{cases}$ 在 $x=0$ 处连续，则 $a=$ ______.",
+     "answer": "$\\dfrac12$",
+     "steps": [
+      "$\\lim\\limits_{x\\to0}\\frac{1-\\cos x}{x^2}=\\lim\\limits\\frac{x^2/2}{x^2}=\\frac12$。",
+      "$a=\\frac12$。"
+     ],
+     "trap": "$1-\\cos x$ 是二阶无穷小，分子分母同阶。"
+    }
+   ]
+  },
+  {
+   "id": "k1-zero",
+   "chapter": 1,
+   "name": "零点定理与介值定理证明",
+   "essence": "闭区间连续 $+$ 端点函数值异号 $\\Rightarrow$ 至少一个零点；要“唯一”再补单调性；介值定理用于函数值介于两端之间。书写要验证条件。",
+   "angles": [
+    "具体方程：端点异号 + 零点定理",
+    "一般介值定理的证明书写"
+   ],
+   "questions": [
+    {
+     "id": "ch1-s4-q0",
+     "angle": "具体方程：$\\sin x+x+1=0$ 在 $(-\\frac\\pi2,\\frac\\pi2)$ 内至少一根"
+    },
+    {
+     "id": "ch1-s5-q0",
+     "angle": "一般结论：$f(a)<c<f(b)$ 证 $f(\\xi)=c$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k1-zero-v1",
+     "angle": "零点定理 + 单调性：唯一根",
+     "type": "证明",
+     "stem": "证明方程 $x^3+3x-2=0$ 在 $(0,1)$ 内有且仅有一个实根.",
+     "answer": "见解析",
+     "steps": [
+      "设 $f(x)=x^3+3x-2$，在 $[0,1]$ 上连续。",
+      "$f(0)=-2<0$，$f(1)=2>0$，由零点定理存在 $\\xi\\in(0,1)$ 使 $f(\\xi)=0$。",
+      "$f'(x)=3x^2+3>0$，$f$ 在 $[0,1]$ 严格单调递增，故根唯一。"
+     ],
+     "trap": "证唯一必须写单调性。"
+    },
+    {
+     "id": "k1-zero-v2",
+     "angle": "零点定理：指数方程根的存在性",
+     "type": "证明",
+     "stem": "证明方程 $e^x+x-3=0$ 在 $(0,1)$ 内至少有一个实根.",
+     "answer": "见解析",
+     "steps": [
+      "设 $f(x)=e^x+x-3$，在 $[0,1]$ 上连续。",
+      "$f(0)=1-3=-2<0$，$f(1)=e-2>0$。",
+      "由零点定理，存在 $\\xi\\in(0,1)$ 使 $f(\\xi)=0$，即 $e^\\xi=3-\\xi$。"
+     ],
+     "trap": "写全“闭区间连续、端点异号、结论”。"
+    }
+   ]
+  },
+  {
+   "id": "k2-def",
+   "chapter": 2,
+   "name": "导数定义与变化量",
+   "essence": "导数定义 $f'(x_0)=\\lim_{\\Delta x\\to0}\\frac{f(x_0+\\Delta x)-f(x_0)}{\\Delta x}$；$\\Delta y$ 是函数改变量；导数存在 $\\Rightarrow$ 在该点连续。",
+   "angles": [
+    "函数改变量 $\\Delta y$ 的概念",
+    "导数定义变形（增量带系数/负号）",
+    "由可导推连续（极限值 $=$ 函数值）",
+    "用定义证明 $f'(0)=0$（偶函数）",
+    "连乘积 $\\times e^{kx}$ 求 $f'(0)$（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch2-s0-q0",
+     "angle": "概念：$\\Delta y=f(x_0+\\Delta x)-f(x_0)$"
+    },
+    {
+     "id": "ch2-s0-q1",
+     "angle": "定义变形：分母 $\\Delta x$ 与 $-\\Delta x$ 差一个负号"
+    },
+    {
+     "id": "ch2-s1-q1",
+     "angle": "可导 $\\Rightarrow$ 连续：极限值等于 $f(a)$"
+    },
+    {
+     "id": "ch2-s4-q0",
+     "angle": "用定义：偶函数 $f'(0)=0$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k2-def-v1",
+     "angle": "定义变形：增量带系数",
+     "type": "填空",
+     "stem": "设 $f'(x_0)=2$，则 $\\lim\\limits_{h\\to0}\\dfrac{f(x_0+3h)-f(x_0)}{h}=$ ______.",
+     "answer": "$6$",
+     "steps": [
+      "$\\frac{f(x_0+3h)-f(x_0)}{h}=3\\cdot\\frac{f(x_0+3h)-f(x_0)}{3h}$。",
+      "由定义 $\\frac{f(x_0+3h)-f(x_0)}{3h}\\to f'(x_0)=2$，故原式 $=3\\times2=6$。"
+     ],
+     "trap": "分母必须与增量一致，多出的 $3$ 要补乘。"
+    },
+    {
+     "id": "k2-def-v2",
+     "angle": "用定义求具体点导数",
+     "type": "填空",
+     "stem": "用导数定义求 $f(x)=x^2$ 在 $x=1$ 处的导数：$f'(1)=$ ______.",
+     "answer": "$2$",
+     "steps": [
+      "$f'(1)=\\lim\\limits_{h\\to0}\\frac{(1+h)^2-1}{h}=\\lim\\limits\\frac{2h+h^2}{h}=\\lim\\limits(2+h)=2$。"
+     ],
+     "trap": "题目要求用定义时，要写出极限过程。"
+    },
+    {
+     "id": "k2-def-v3",
+     "angle": "连乘积在零点求导（名校真题风格）",
+     "type": "填空",
+     "exam": "上海交通大学《高等数学A》第一学期期末（2025）题型改编",
+     "stem": "设 $f(x)=e^{2x}x(x+1)(x+2)(x+3)$，则 $f'(0)=$ ______.",
+     "answer": "$6$",
+     "steps": [
+      "设 $g(x)=e^{2x}(x+1)(x+2)(x+3)$，则 $f(x)=x\\,g(x)$。",
+      "$f'(0)=\\lim\\limits_{x\\to0}\\frac{xg(x)-0}{x}=g(0)$。",
+      "$g(0)=e^0\\cdot1\\cdot2\\cdot3=6$。"
+     ],
+     "trap": "别用乘积法则逐项展开；含 $x$ 的因式提出来后只剩其余因式在 $0$ 处的值。"
+    }
+   ]
+  },
+  {
+   "id": "k2-cont",
+   "chapter": 2,
+   "name": "可导与连续的关系",
+   "essence": "可导 $\\Rightarrow$ 连续，连续 $\\nRightarrow$ 可导；连续是可导的必要不充分条件。连续只要求极限 $=$ 函数值，可导还要左右导数相等。",
+   "angles": [
+    "概念辨析：连续与可导的条件关系",
+    "连续定义：极限值 $=$ 函数值"
+   ],
+   "questions": [
+    {
+     "id": "ch2-s0-q2",
+     "angle": "条件关系：连续是可导的必要不充分条件"
+    },
+    {
+     "id": "ch2-s0-q3",
+     "angle": "连续定义：$\\lim f(x)=f(a)$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k2-cont-v1",
+     "angle": "概念辨析：连续与可导",
+     "type": "填空",
+     "stem": "函数 $f(x)$ 在点 $x_0$ 连续是 $f(x)$ 在点 $x_0$ 可导的 ______ 条件（填“充分”“必要”“充要”或“既不充分也不必要”）.",
+     "answer": "必要（不充分）",
+     "steps": [
+      "可导 $\\Rightarrow$ 连续。",
+      "连续 $\\nRightarrow$ 可导，如 $f(x)=|x|$ 在 $x=0$ 连续但不可导。",
+      "故为必要不充分条件。"
+     ],
+     "trap": "方向别记反：可导更强。"
+    },
+    {
+     "id": "k2-cont-v2",
+     "angle": "反例：连续但不可导",
+     "type": "填空",
+     "stem": "函数 $f(x)=|x|$ 在 $x=0$ 处连续但 ______（填“可导”或“不可导”）.",
+     "answer": "不可导",
+     "steps": [
+      "左导数 $\\lim\\limits_{h\\to0^-}\\frac{|h|-0}{h}=-1$。",
+      "右导数 $\\lim\\limits_{h\\to0^+}\\frac{|h|-0}{h}=1$，左右不等，故不可导。"
+     ],
+     "trap": "尖点处连续但左右导数不等。"
+    }
+   ]
+  },
+  {
+   "id": "k2-piecewise",
+   "chapter": 2,
+   "name": "分段函数/绝对值函数的可导性",
+   "essence": "分段点可导先要连续（左极限 $=$ 右极限 $=$ 函数值），再要左右导数相等；绝对值尖点、$x^{2/3}$ 等要单独看不可导点。",
+   "angles": [
+    "绝对值函数在尖点的可导性",
+    "分段函数求导函数（分段点单算）",
+    "已知可导反求参数 $a,b$",
+    "含 $x^2\\sin\\frac1x$ 的可导求参（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch2-s0-q5",
+     "angle": "$|x-2|$ 在 $x=2$：左右导数异号"
+    },
+    {
+     "id": "ch2-s3-q1",
+     "angle": "分段函数求导：$x=0$ 处左右导数不等"
+    },
+    {
+     "id": "ch2-s5-q0",
+     "angle": "可导求 $a,b$：先连续后导数相等"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k2-piecewise-v1",
+     "angle": "已知可导求参数：连续 $+$ 左右导数",
+     "type": "填空",
+     "stem": "设 $f(x)=\\begin{cases}x^2+ax, & x\\ge1,\\\\ x^3+b, & x<1\\end{cases}$ 在 $x=1$ 处可导，则 $a=$ ______，$b=$ ______.",
+     "answer": "$a=1,\\ b=1$",
+     "steps": [
+      "连续：$1+a=1+b\\Rightarrow a=b$。",
+      "左导数：$(x^3+b)'|_{x=1}=3$；右导数：$(x^2+ax)'|_{x=1}=2+a$。",
+      "可导 $\\Rightarrow 3=2+a\\Rightarrow a=1$，$b=1$。"
+     ],
+     "trap": "先连续求关系，再令左右导数相等。"
+    },
+    {
+     "id": "k2-piecewise-v2",
+     "angle": "绝对值：左右导数",
+     "type": "填空",
+     "stem": "设 $f(x)=|x-1|$，则 $f'_-(1)=$ ______，$f'_+(1)=$ ______.",
+     "answer": "$-1,\\ 1$",
+     "steps": [
+      "$x<1$ 时 $f(x)=1-x$，$f'_-(1)=-1$。",
+      "$x>1$ 时 $f(x)=x-1$，$f'_+(1)=1$。",
+      "左右不等，故 $f'(1)$ 不存在。"
+     ],
+     "trap": "左右导数分别用两侧表达式求。"
+    },
+    {
+     "id": "k2-piecewise-v3",
+     "angle": "含 $x^2\\sin\\frac1x$ 的可导求参（名校真题风格）",
+     "type": "填空",
+     "exam": "武汉大学第一学期高等数学B1 期末题型改编",
+     "stem": "设 $f(x)=\\begin{cases}x^2\\sin\\dfrac1x, & x<0,\\\\ ax+b, & x\\ge0\\end{cases}$ 在 $x=0$ 处可导，则 $a^2+b^2=$ ______.",
+     "answer": "$0$",
+     "steps": [
+      "连续：$\\lim\\limits_{x\\to0^-}x^2\\sin\\frac1x=0=f(0)=b\\Rightarrow b=0$。",
+      "$f'(0^-)=\\lim\\limits_{x\\to0^-}\\frac{x^2\\sin\\frac1x-0}{x}=\\lim\\limits_{x\\to0^-}x\\sin\\frac1x=0$；$f'(0^+)=a$。",
+      "可导 $\\Rightarrow a=0$，故 $a^2+b^2=0$。"
+     ],
+     "trap": "$\\sin\\frac1x$ 有界，乘以 $x$ 后极限为 $0$。"
+    }
+   ]
+  },
+  {
+   "id": "k2-comp",
+   "chapter": 2,
+   "name": "复合函数求导（链式法则）",
+   "essence": "链式法则 $(f(g(x)))'=f'(g(x))g'(x)$，由外向内逐层乘；反三角、对数根式先记准基本导数再乘内层。",
+   "angles": [
+    "抽象复合：$f(u),\\ u=x^2$",
+    "反三角函数复合：$\\arcsin(1-2x)$",
+    "对数 $+$ 根式复合：$\\ln(x+\\sqrt{1+x^2})$",
+    "抽象函数复合（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch2-s0-q4",
+     "angle": "抽象链式：$dy/dx=f'(x^2)\\cdot2x$"
+    },
+    {
+     "id": "ch2-s2-q1",
+     "angle": "$\\arcsin$ 复合：别忘了乘 $(-2)$"
+    },
+    {
+     "id": "ch2-s2-q5",
+     "angle": "$\\ln(x+\\sqrt{1+x^2})$：有理化后化简"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k2-comp-v1",
+     "angle": "指数 + 三角复合",
+     "type": "填空",
+     "stem": "设 $y=e^{\\sin 2x}$，则 $y'=$ ______.",
+     "answer": "$2\\cos 2x\\,e^{\\sin 2x}$",
+     "steps": [
+      "外层 $e^u$，中层 $\\sin v$，内层 $2x$。",
+      "$y'=e^{\\sin2x}\\cdot\\cos2x\\cdot2$。"
+     ],
+     "trap": "三层复合要乘全：$2$ 别丢。"
+    },
+    {
+     "id": "k2-comp-v2",
+     "angle": "对数复合：先化简再求导",
+     "type": "填空",
+     "stem": "设 $y=\\ln(\\cos x)$，则 $y'=$ ______.",
+     "answer": "$-\\tan x$",
+     "steps": [
+      "$y'=\\frac{1}{\\cos x}\\cdot(-\\sin x)=-\\tan x$。"
+     ],
+     "trap": "内层导数是 $-\\sin x$，负号别丢。"
+    },
+    {
+     "id": "k2-comp-v3",
+     "angle": "抽象嵌套函数求导（名校真题风格）",
+     "type": "填空",
+     "exam": "武汉大学《高等数学J》第一学期期末题型改编",
+     "stem": "设 $g(x)=f\\bigl(\\varphi^2(x)-\\varphi(x^2)\\bigr)$，其中 $f(u)$、$\\varphi(x)$ 都可导，则 $g'(x)=$ ______.",
+     "answer": "$f'\\bigl(\\varphi^2(x)-\\varphi(x^2)\\bigr)\\cdot\\bigl(2\\varphi(x)\\varphi'(x)-2x\\varphi'(x^2)\\bigr)$",
+     "steps": [
+      "外层：$f'(\\varphi^2(x)-\\varphi(x^2))$。",
+      "内层第一项：$(\\varphi^2(x))'=2\\varphi(x)\\varphi'(x)$。",
+      "内层第二项：$(\\varphi(x^2))'=\\varphi'(x^2)\\cdot2x$。",
+      "相乘即得。"
+     ],
+     "trap": "$\\varphi(x^2)$ 的导数还要乘内层 $2x$。"
+    }
+   ]
+  },
+  {
+   "id": "k2-power",
+   "chapter": 2,
+   "name": "幂指函数、乘积求导与微分",
+   "essence": "幂指函数 $u^v$ 用对数求导或写成 $e^{v\\ln u}$；乘积用 $(uv)'=u'v+uv'$；微分 $dy=f'(x)\\,dx$。",
+   "angles": [
+    "幂指函数 $e^{x^x}$：对数求导",
+    "乘积求导 $x\\ln x$",
+    "幂指函数 $x^x$",
+    "微分 $dy=f'(x)dx$"
+   ],
+   "questions": [
+    {
+     "id": "ch2-s0-q7",
+     "angle": "$e^{x^x}$：先对指数求导再乘 $e^{\\cdots}$"
+    },
+    {
+     "id": "ch2-s0-q8",
+     "angle": "乘积法则：$x\\ln x$"
+    },
+    {
+     "id": "ch2-s2-q3",
+     "angle": "$x^x$：取对数或写 $e^{x\\ln x}$"
+    },
+    {
+     "id": "ch2-s0-q9",
+     "angle": "微分：$dy=(\\ln(1+x^2))'dx$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k2-power-v1",
+     "angle": "幂指函数：底数含自变量",
+     "type": "填空",
+     "stem": "设 $y=x^{\\sin x}$（$x>0$），则 $y'=$ ______.",
+     "answer": "$x^{\\sin x}\\left(\\cos x\\ln x+\\dfrac{\\sin x}{x}\\right)$",
+     "steps": [
+      "$y=e^{\\sin x\\ln x}$。",
+      "$y'=x^{\\sin x}\\cdot(\\sin x\\ln x)'=x^{\\sin x}\\left(\\cos x\\ln x+\\frac{\\sin x}{x}\\right)$。"
+     ],
+     "trap": "指数和底数都含 $x$，不能直接用幂函数或指数函数公式。"
+    },
+    {
+     "id": "k2-power-v2",
+     "angle": "乘积求导",
+     "type": "填空",
+     "stem": "设 $y=x^2\\ln x$，则 $y'=$ ______.",
+     "answer": "$2x\\ln x+x$",
+     "steps": [
+      "$(x^2)'\\ln x+x^2(\\ln x)'=2x\\ln x+x^2\\cdot\\frac1x$。"
+     ],
+     "trap": "别漏 $+uv'$ 那一项。"
+    }
+   ]
+  },
+  {
+   "id": "k2-high",
+   "chapter": 2,
+   "name": "高阶导数",
+   "essence": "二阶导就是对 $y'$ 再求一次导；$e^{ax}$、$\\sin x$ 的 $n$ 阶导有规律，$n-1$ 次多项式的 $n$ 阶导为 $0$。",
+   "angles": [
+    "具体函数二阶导 $\\arctan x$",
+    "$n$ 阶导公式 $e^{-x}$",
+    "多项式 $n$ 阶导为 $0$"
+   ],
+   "questions": [
+    {
+     "id": "ch2-s1-q0",
+     "angle": "二阶导：$y=\\arctan x$ 求 $y''$"
+    },
+    {
+     "id": "ch2-s1-q2",
+     "angle": "$n$ 阶导：$y=e^{-x}\\Rightarrow(-1)^ne^{-x}$"
+    },
+    {
+     "id": "ch2-s1-q3",
+     "angle": "$n-1$ 次多项式求 $n$ 阶导 $\\to0$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k2-high-v1",
+     "angle": "$n$ 阶导：正弦函数的周期规律",
+     "type": "填空",
+     "stem": "设 $y=\\sin x$，则 $y^{(n)}=$ ______.",
+     "answer": "$\\sin\\left(x+\\dfrac{n\\pi}{2}\\right)$",
+     "steps": [
+      "$y'=\\cos x=\\sin(x+\\frac\\pi2)$。",
+      "$y''=-\\sin x=\\sin(x+\\pi)$，每求一次导加 $\\frac\\pi2$。",
+      "归纳 $y^{(n)}=\\sin(x+\\frac{n\\pi}{2})$。"
+     ],
+     "trap": "相位每阶转 $\\frac\\pi2$，可用 $n=1,2$ 验证。"
+    },
+    {
+     "id": "k2-high-v2",
+     "angle": "二阶导：乘积型",
+     "type": "填空",
+     "stem": "设 $y=xe^x$，则 $y''=$ ______.",
+     "answer": "$(x+2)e^x$",
+     "steps": [
+      "$y'=e^x+xe^x=(x+1)e^x$。",
+      "$y''=e^x+(x+1)e^x=(x+2)e^x$。"
+     ],
+     "trap": "再求导用乘积法则。"
+    }
+   ]
+  },
+  {
+   "id": "k2-implicit",
+   "chapter": 2,
+   "name": "隐函数求导",
+   "essence": "方程两边对 $x$ 求导，把 $y$ 看作 $x$ 的函数（$y'$ 别漏）；求某点导数值可先代入坐标再解 $y'$。",
+   "angles": [
+    "代入具体点求导数值（含 $\\sin(\\pi y^2)$）",
+    "一般隐函数 $dy/dx$ 表达式"
+   ],
+   "questions": [
+    {
+     "id": "ch2-s2-q2",
+     "angle": "含 $\\sin(\\pi y^2)$：先求导再代 $x=0,y=-1$"
+    },
+    {
+     "id": "ch2-s3-q0",
+     "angle": "$xy=e^{x+y}$：两边对 $x$ 求导解 $y'$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k2-implicit-v1",
+     "angle": "圆方程：直接解出 $y'$",
+     "type": "填空",
+     "stem": "由方程 $x^2+y^2=1$ 确定 $y=y(x)$，则 $\\dfrac{dy}{dx}=$ ______.",
+     "answer": "$-\\dfrac{x}{y}$",
+     "steps": [
+      "两边对 $x$ 求导：$2x+2y\\,y'=0$。",
+      "$y'=-\\frac{x}{y}$（$y\\ne0$）。"
+     ],
+     "trap": "$y$ 是 $x$ 的函数，$y^2$ 求导得 $2y\\,y'$。"
+    },
+    {
+     "id": "k2-implicit-v2",
+     "angle": "乘积项：不要漏 $y'$",
+     "type": "填空",
+     "stem": "由方程 $y^2+xy=1$ 确定 $y=y(x)$，则 $\\dfrac{dy}{dx}=$ ______.",
+     "answer": "$-\\dfrac{y}{2y+x}$",
+     "steps": [
+      "两边对 $x$ 求导：$2y\\,y'+y+x\\,y'=0$。",
+      "$(2y+x)y'=-y\\Rightarrow y'=-\\frac{y}{2y+x}$。"
+     ],
+     "trap": "$xy$ 求导是 $y+xy'$，不是 $y$。"
+    }
+   ]
+  },
+  {
+   "id": "k2-param",
+   "chapter": 2,
+   "name": "参数方程求导",
+   "essence": "参数方程 $\\frac{dy}{dx}=\\frac{y'_t}{x'_t}$；二阶导 $\\frac{d^2y}{dx^2}=\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)\\cdot\\frac1{x'_t}$；切线斜率就是 $\\frac{dy}{dx}$。",
+   "angles": [
+    "参数方程一阶导 $+$ 切线法线",
+    "参数方程二阶导：先对 $t$ 求导再除以 $x'_t$",
+    "参数方程二阶导综合（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch2-s2-q4",
+     "angle": "$x=2e^t,y=e^{-t}$：切线与法线"
+    },
+    {
+     "id": "ch2-s3-q2",
+     "angle": "二阶导：$\\frac{d}{dt}(y')$ 再除以 $x'_t$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k2-param-v1",
+     "angle": "参数方程二阶导",
+     "type": "填空",
+     "stem": "设 $\\begin{cases}x=t^2,\\\\ y=t^3,\\end{cases}$ 则 $\\dfrac{d^2y}{dx^2}=$ ______.",
+     "answer": "$\\dfrac{3}{4t}$",
+     "steps": [
+      "$\\frac{dy}{dx}=\\frac{3t^2}{2t}=\\frac{3t}{2}$。",
+      "$\\frac{d^2y}{dx^2}=\\frac{\\frac{d}{dt}(\\frac{3t}{2})}{x'_t}=\\frac{3/2}{2t}=\\frac{3}{4t}$。"
+     ],
+     "trap": "二阶导不是 $y''_t/x''_t$，要再除以 $x'_t$。"
+    },
+    {
+     "id": "k2-param-v2",
+     "angle": "参数方程：切线方程",
+     "type": "填空",
+     "stem": "曲线 $\\begin{cases}x=\\cos t,\\\\ y=\\sin t\\end{cases}$ 在 $t=\\frac\\pi4$ 处的切线方程为 ______.",
+     "answer": "$x+y=\\sqrt2$",
+     "steps": [
+      "点：$(\\frac{\\sqrt2}2,\\frac{\\sqrt2}2)$。",
+      "$\\frac{dy}{dx}=\\frac{\\cos t}{-\\sin t}=-\\cot t\\big|_{t=\\pi/4}=-1$。",
+      "切线：$y-\\frac{\\sqrt2}2=-(x-\\frac{\\sqrt2}2)$，即 $x+y=\\sqrt2$。"
+     ],
+     "trap": "先求 $dy/dx$ 再代 $t$。"
+    },
+    {
+     "id": "k2-param-v3",
+     "angle": "参数方程二阶导：含对数（名校真题风格）",
+     "type": "填空",
+     "exam": "武汉大学《高等数学J》第一学期期末题型改编",
+     "stem": "设 $\\begin{cases}x=t-\\ln(1+t^2),\\\\ y=\\arctan t,\\end{cases}$ 则 $\\dfrac{d^2y}{dx^2}=$ ______.",
+     "answer": "$-\\dfrac{2(1+t^2)}{(t-1)^5}$",
+     "steps": [
+      "$x'_t=1-\\frac{2t}{1+t^2}=\\frac{(t-1)^2}{1+t^2}$，$y'_t=\\frac1{1+t^2}$。",
+      "$\\frac{dy}{dx}=\\frac{1}{(t-1)^2}$。",
+      "$\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)=-\\frac{2}{(t-1)^3}$，再除以 $x'_t=\\frac{(t-1)^2}{1+t^2}$：$\\frac{d^2y}{dx^2}=-\\frac{2(1+t^2)}{(t-1)^5}$。"
+     ],
+     "trap": "先化简 $x'_t$ 再求二阶导，最后除以 $x'_t$。"
+    }
+   ]
+  },
+  {
+   "id": "k2-geom",
+   "chapter": 2,
+   "name": "导数的几何意义与切线",
+   "essence": "切线斜率 $k=f'(x_0)$；点在曲线上先求斜率再写点斜式；两直线垂直斜率乘积 $-1$；过某点的切线要设切点。",
+   "angles": [
+    "求曲线在已知点的切线斜率",
+    "与已知直线垂直的切线（设切点）"
+   ],
+   "questions": [
+    {
+     "id": "ch2-s0-q6",
+     "angle": "在点 $(2,-1)$ 处的切线斜率 $=f'(2)$"
+    },
+    {
+     "id": "ch2-s5-q1",
+     "angle": "与直线垂直：斜率关系 $+$ 设切点"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k2-geom-v1",
+     "angle": "已知切点求切线",
+     "type": "填空",
+     "stem": "曲线 $y=x^3$ 在点 $(1,1)$ 处的切线方程为 ______.",
+     "answer": "$y=3x-2$",
+     "steps": [
+      "$y'=3x^2$，$k=y'|_{x=1}=3$。",
+      "$y-1=3(x-1)\\Rightarrow y=3x-2$。"
+     ],
+     "trap": "点斜式后化简成一般式或斜截式。"
+    },
+    {
+     "id": "k2-geom-v2",
+     "angle": "法线：斜率取负倒数",
+     "type": "填空",
+     "stem": "曲线 $y=\\ln x$ 在点 $(1,0)$ 处的法线方程为 ______.",
+     "answer": "$y=-x+1$",
+     "steps": [
+      "$y'=\\frac1x$，切线斜率 $k=1$。",
+      "法线斜率 $-\\frac1k=-1$，$y-0=-(x-1)$。"
+     ],
+     "trap": "法线与切线垂直，斜率是负倒数。"
+    }
+   ]
+  },
+  {
+   "id": "k2-app",
+   "chapter": 2,
+   "name": "导数的实际应用（物理/经济）",
+   "essence": "物理：速度 $v=s'(t)$，加速度 $a=v'(t)$；经济：边际成本 $C'(x)$、边际收入 $R'(x)$ 表示多生产/多销售一件时成本/收入的近似增量。",
+   "angles": [
+    "物理：由运动方程求速度/加速度",
+    "经济：边际成本与边际收入"
+   ],
+   "questions": [
+    {
+     "id": "ch2-s1-q4",
+     "angle": "速度 $v=s'(t)=0$ 求时刻"
+    },
+    {
+     "id": "ch2-s2-q0",
+     "angle": "边际成本 $C'(10)$、边际收入 $R'(10)$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k2-app-v1",
+     "angle": "物理：速度与加速度",
+     "type": "填空",
+     "stem": "物体运动方程为 $s(t)=t^2-4t+3$，则速度为 $0$ 的时刻 $t=$ ______，此时加速度为 ______.",
+     "answer": "$2,\\ 2$",
+     "steps": [
+      "$v(t)=s'(t)=2t-4$，$v=0\\Rightarrow t=2$。",
+      "$a(t)=v'(t)=2$，任意时刻加速度都是 $2$。"
+     ],
+     "trap": "加速度是速度的导数，即二阶导。"
+    },
+    {
+     "id": "k2-app-v2",
+     "angle": "经济：边际成本",
+     "type": "填空",
+     "stem": "设某产品生产成本 $C(x)=x^3-3x^2+20x$（元），则生产 $2$ 件时的边际成本为 ______ 元.",
+     "answer": "$20$",
+     "steps": [
+      "$C'(x)=3x^2-6x+20$。",
+      "$C'(2)=12-12+20=20$。"
+     ],
+     "trap": "边际是导数，不是平均成本 $C(x)/x$。"
+    }
+   ]
+  },
+  {
+   "id": "k3-derivdef",
+   "chapter": 3,
+   "name": "导数定义与几何意义综合",
+   "essence": "抽象函数求导在一点：凑成 $\\frac{f(x)-f(x_0)}{x-x_0}$；连乘积含某因式时用定义只留该因式、其余代入；两曲线相切：切点处函数值相等且导数相等。",
+   "angles": [
+    "抽象复合 $f(x)=g(a+bx)-g(a-bx)$ 求 $f'(0)$",
+    "连乘积在含零点处求导 $f'(0)$",
+    "由极限式判断 $f^{(n-1)}(a)$",
+    "两曲线在一点相切（隐函数求导 $+$ 斜率相等）"
+   ],
+   "questions": [
+    {
+     "id": "ch3-s0-q3",
+     "angle": "抽象：用定义凑 $f'(0)$"
+    },
+    {
+     "id": "ch3-s0-q4",
+     "angle": "连乘积：$f'(0)=$ 其余因式在 $0$ 的乘积"
+    },
+    {
+     "id": "ch3-s0-q5",
+     "angle": "极限 $=$ 导数定义：$f^{(n-1)}(a)=0$"
+    },
+    {
+     "id": "ch3-s0-q8",
+     "angle": "两曲线相切：隐函数求导 $+$ 斜率相等"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k3-derivdef-v1",
+     "angle": "连乘积：在某零点求导",
+     "type": "填空",
+     "stem": "设 $f(x)=x(x-1)(x-2)(x-3)$，则 $f'(0)=$ ______.",
+     "answer": "$-6$",
+     "steps": [
+      "$f(x)=x\\cdot g(x)$，$g(x)=(x-1)(x-2)(x-3)$。",
+      "$f'(0)=g(0)=(-1)(-2)(-3)=-6$。"
+     ],
+     "trap": "只留含 $x$ 的因式，其余整体代 $0$。"
+    },
+    {
+     "id": "k3-derivdef-v2",
+     "angle": "导数定义：增量带分母系数",
+     "type": "填空",
+     "stem": "设 $f'(x_0)=3$，则 $\\lim\\limits_{h\\to0}\\dfrac{f(x_0-h)-f(x_0)}{2h}=$ ______.",
+     "answer": "$-\\dfrac32$",
+     "steps": [
+      "$\\frac{f(x_0-h)-f(x_0)}{2h}=-\\frac12\\cdot\\frac{f(x_0-h)-f(x_0)}{-h}$。",
+      "由定义后一项 $\\to f'(x_0)=3$，故原式 $=-\\frac32$。"
+     ],
+     "trap": "分子是 $-h$，分母是 $2h$，系数 $-\\frac12$。"
+    }
+   ]
+  },
+  {
+   "id": "k3-extrema",
+   "chapter": 3,
+   "name": "单调性、极值、凹凸性与拐点（概念与判定）",
+   "essence": "单调看 $f'$ 符号；极值点先找 $f'=0$ 与不可导点，再看左右 $f'$ 是否变号；拐点看 $f''$ 变号，且必须是曲线上的点 $(x_0,f(x_0))$。充分必要条件要分清。",
+   "angles": [
+    "充分必要条件辨析（$f'<0$ 与单调）",
+    "拐点坐标：$x$ 与 $y$ 都要",
+    "极值的必要条件",
+    "$f'=f''=0,\\ f'''>0$ 判定极值/拐点",
+    "已知拐点求参数",
+    "高阶导判定极值/拐点（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch3-s0-q0",
+     "angle": "概念：$f'<0$ 是单减的充分不必要条件"
+    },
+    {
+     "id": "ch3-s0-q1",
+     "angle": "拐点：先求 $y''=0$ 再代回求 $y$"
+    },
+    {
+     "id": "ch3-s0-q2",
+     "angle": "极值必要条件：$f'(x_0)=0$ 或不可导"
+    },
+    {
+     "id": "ch3-s0-q7",
+     "angle": "高阶判定：最低非零阶为奇数 $\\to$ 拐点，偶数 $\\to$ 极值"
+    },
+    {
+     "id": "ch3-s1-q1",
+     "angle": "已知拐点：$y''(1)=0$ 且过点 $(1,3)$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k3-extrema-v1",
+     "angle": "求极值：常规三次函数",
+     "type": "填空",
+     "stem": "函数 $f(x)=x^3-3x^2$ 的极大值为 ______，极小值为 ______.",
+     "answer": "$0,\\ -4$",
+     "steps": [
+      "$f'(x)=3x^2-6x=3x(x-2)$，驻点 $x=0,2$。",
+      "$x<0$ 增，$0<x<2$ 减，$x>2$ 增。",
+      "极大值 $f(0)=0$，极小值 $f(2)=8-12=-4$。"
+     ],
+     "trap": "极值点看导数变号方向，别只代驻点。"
+    },
+    {
+     "id": "k3-extrema-v2",
+     "angle": "求凹凸区间与拐点",
+     "type": "计算",
+     "stem": "求曲线 $y=x^3-3x^2+1$ 的凹凸区间与拐点.",
+     "answer": "凸区间 $(-\\infty,1)$，凹区间 $(1,+\\infty)$，拐点 $(1,-1)$",
+     "steps": [
+      "$y'=3x^2-6x$，$y''=6x-6=6(x-1)$。",
+      "$x<1$ 时 $y''<0$（凸），$x>1$ 时 $y''>0$（凹）。",
+      "$y(1)=1-3+1=-1$，拐点 $(1,-1)$。"
+     ],
+     "trap": "拐点要写成坐标 $(1,-1)$，不能只写 $x=1$。"
+    },
+    {
+     "id": "k3-extrema-v3",
+     "angle": "高阶导判定：四阶非零（名校真题风格）",
+     "type": "选择",
+     "exam": "上海交通大学《高等数学A》第一学期期末（2025）题型改编",
+     "stem": "设 $y=f(x)$ 在 $x_0$ 某邻域内有连续四阶导数，且 $f'(x_0)=f''(x_0)=f'''(x_0)=0$，$f^{(4)}(x_0)>0$，则（ ）.<br>A. $f(x)$ 在 $x_0$ 取极大值　B. 点 $(x_0,f(x_0))$ 为拐点<br>C. $f(x)$ 在 $x_0$ 取极小值　D. $f(x)$ 在 $x_0$ 某邻域单调增加",
+     "answer": "C（取极小值）",
+     "steps": [
+      "由泰勒公式：$f(x)-f(x_0)=\\frac{f^{(4)}(x_0)}{4!}(x-x_0)^4+o((x-x_0)^4)$。",
+      "$f^{(4)}(x_0)>0$，故 $x\\ne x_0$ 充分靠近 $x_0$ 时 $f(x)-f(x_0)>0$。",
+      "$f$ 在 $x_0$ 取极小值，选 C。"
+     ],
+     "trap": "第一个非零导数的阶数为偶数 $\\Rightarrow$ 极值；偶数阶系数 $>0$ 为极小。"
+    },
+    {
+     "id": "k3-extrema-v4",
+     "angle": "已知极值点求参数 $+$ 拐点（名校真题风格）",
+     "type": "计算",
+     "exam": "武汉大学第一学期高等数学B1 期末题型改编",
+     "stem": "设函数 $f(x)=x^3+ax^2+bx+2$ 在 $x=1$ 和 $x=2$ 处取得极值.（1）求 $a,b$；（2）求曲线的拐点.",
+     "answer": "$a=-\\dfrac92,\\ b=6$；拐点 $\\left(\\dfrac32,\\dfrac{17}{4}\\right)$",
+     "steps": [
+      "$f'(x)=3x^2+2ax+b$，由 $f'(1)=f'(2)=0$：$3+2a+b=0$，$12+4a+b=0$，解得 $a=-\\frac92$，$b=6$。",
+      "$f''(x)=6x+2a=6x-9$，令 $f''=0$ 得 $x=\\frac32$，且两侧变号。",
+      "$f(\\frac32)=\\frac{27}{8}-\\frac92\\cdot\\frac94+6\\cdot\\frac32+2=\\frac{17}{4}$，拐点 $(\\frac32,\\frac{17}{4})$。"
+     ],
+     "trap": "极值点处 $f'=0$ 只是必要条件，求出 $a,b$ 后要确认 $f'$ 在 $x=1,2$ 两侧变号（本题 $f'=3(x-1)(x-2)$ 满足）。"
+    }
+   ]
+  },
+  {
+   "id": "k3-curve",
+   "chapter": 3,
+   "name": "曲线性态计算（极值/凹凸/拐点）",
+   "essence": "含绝对值、$(x-a)^{2/3}$ 等不可导点可能是极值点；分式函数求二阶导后通分、列表判号；按区间写凹凸与拐点。",
+   "angles": [
+    "不可导点处的极值 $f(x)=x-3(x-2)^{2/3}$",
+    "分式函数凹凸区间与拐点 $y=\\frac{x^3}{3(x^2+1)}$"
+   ],
+   "questions": [
+    {
+     "id": "ch3-s3-q0",
+     "angle": "极值：$x=2$ 处不可导，需单独判定"
+    },
+    {
+     "id": "ch3-s3-q1",
+     "angle": "凹凸与拐点：$y''=\\frac{2x(3-x^2)}{3(x^2+1)^3}$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k3-curve-v1",
+     "angle": "不可导点的极值",
+     "type": "计算",
+     "stem": "求 $f(x)=x^{\\frac23}$ 的单调区间与极值.",
+     "answer": "减区间 $(-\\infty,0]$，增区间 $[0,+\\infty)$；极小值 $f(0)=0$",
+     "steps": [
+      "$f'(x)=\\frac23x^{-\\frac13}=\\frac{2}{3\\sqrt[3]{x}}$。",
+      "$x<0$ 时 $f'<0$；$x>0$ 时 $f'>0$。",
+      "$x=0$ 处导数不存在但函数连续，且左减右增，故为极小值点，极小值 $f(0)=0$。"
+     ],
+     "trap": "导数不存在的点也可能是极值点，要单独看。"
+    },
+    {
+     "id": "k3-curve-v2",
+     "angle": "多项式函数：列表判凹凸",
+     "type": "计算",
+     "stem": "求曲线 $y=x^4-4x^3$ 的凹凸区间与拐点.",
+     "answer": "凹区间 $(-\\infty,0)\\cup(2,+\\infty)$，凸区间 $(0,2)$；拐点 $(0,0)$、$(2,-16)$",
+     "steps": [
+      "$y'=4x^3-12x^2$，$y''=12x^2-24x=12x(x-2)$。",
+      "$x<0$ 或 $x>2$ 时 $y''>0$（凹）；$0<x<2$ 时 $y''<0$（凸）。",
+      "$y(0)=0$，$y(2)=16-32=-16$，拐点 $(0,0)$、$(2,-16)$。"
+     ],
+     "trap": "两个拐点都不要漏，拐点写成坐标。"
+    }
+   ]
+  },
+  {
+   "id": "k3-asymptote",
+   "chapter": 3,
+   "name": "曲线的渐近线",
+   "essence": "铅直：找无穷间断点 $x=a$；水平：$x\\to\\infty$ 时 $y\\to b$；斜：$k=\\lim f(x)/x$，$b=\\lim(f(x)-kx)$，$y=kx+b$。",
+   "angles": [
+    "铅直 $+$ 水平渐近线（分式函数）",
+    "渐近线条数（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch3-s1-q0",
+     "angle": "$y=\\frac{x-1}{(x-2)^2}-1$：铅直 $x=2$，水平 $y=-1$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k3-asymptote-v1",
+     "angle": "分式函数：铅直 $+$ 水平",
+     "type": "填空",
+     "stem": "曲线 $y=\\dfrac{2x+1}{x-1}$ 的渐近线为 ______.",
+     "answer": "$x=1$ 与 $y=2$",
+     "steps": [
+      "$x\\to1$ 时 $y\\to\\infty$，铅直渐近线 $x=1$。",
+      "$x\\to\\infty$ 时 $y\\to2$，水平渐近线 $y=2$。"
+     ],
+     "trap": "水平渐近线看最高次系数比；铅直看分母零点。"
+    },
+    {
+     "id": "k3-asymptote-v2",
+     "angle": "斜渐近线",
+     "type": "填空",
+     "stem": "曲线 $y=\\dfrac{x^2}{x-1}$ 的斜渐近线为 ______.",
+     "answer": "$y=x+1$",
+     "steps": [
+      "$y=\\frac{x^2-1+1}{x-1}=x+1+\\frac1{x-1}$。",
+      "$x\\to\\infty$ 时 $\\frac1{x-1}\\to0$，斜渐近线 $y=x+1$。"
+     ],
+     "trap": "分子次数比分母高一次，存在斜渐近线；多项式除法最快。"
+    },
+    {
+     "id": "k3-asymptote-v3",
+     "angle": "渐近线条数（名校真题风格）",
+     "type": "填空",
+     "exam": "同济大学《高等数学（上）》期末题型改编",
+     "stem": "曲线 $y=\\dfrac{x^3+x+1}{x^2-1}$ 共有 ______ 条渐近线.",
+     "answer": "$3$",
+     "steps": [
+      "铅直：分母 $=0$ 得 $x=\\pm1$，且分子在 $\\pm1$ 处不为 $0$，两条铅直渐近线 $x=1$、$x=-1$。",
+      "斜：$y=x+\\frac{2x+1}{x^2-1}$，$x\\to\\infty$ 时余项 $\\to0$，斜渐近线 $y=x$。",
+      "共 $3$ 条（无水平渐近线）。"
+     ],
+     "trap": "分子次数 $=$ 分母次数 $+1$ 时是斜渐近线，不是水平渐近线。"
+    }
+   ]
+  },
+  {
+   "id": "k3-lhopital",
+   "chapter": 3,
+   "name": "$\\frac00$ 与 $\\infty-\\infty$ 型未定式",
+   "essence": "先判型：$\\frac00$ 或 $\\frac\\infty\\infty$ 才能用洛必达；能等价替换/有理化/通分先化简；洛必达后检查是否更简单、条件是否满足。",
+   "angles": [
+    "$\\frac00$ 型：$(x-\\sin x)/x^3$",
+    "$\\infty-\\infty$ 型：根式有理化",
+    "$\\infty-\\infty$ 型：通分后洛必达",
+    "$\\frac00$ 型：根式差有理化 $+$ 等价",
+    "$\\frac00$ 型：提公因式后洛必达/泰勒",
+    "指对混合型（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch3-s0-q6",
+     "angle": "$\\frac00$：$(x-\\sin x)/x^3=\\frac16$"
+    },
+    {
+     "id": "ch3-s2-q0",
+     "angle": "$\\infty-\\infty$：$x(\\sqrt{x^2+1}-x)$"
+    },
+    {
+     "id": "ch3-s2-q1",
+     "angle": "$\\infty-\\infty$：通分 $\\frac{x}{x-1}-\\frac1{\\ln x}$"
+    },
+    {
+     "id": "ch3-s2-q4",
+     "angle": "$\\frac00$：$\\frac{\\sqrt{1+x\\sin x}-\\sqrt{\\cos x}}{x\\tan x}$"
+    },
+    {
+     "id": "ch3-s2-q5",
+     "angle": "$\\frac00$：$\\frac{x-x\\cos x}{x-\\sin x}$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k3-lhopital-v1",
+     "angle": "$\\frac00$：泰勒/洛必达",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{x\\to0}\\dfrac{e^x-1-x}{x^2}=$ ______.",
+     "answer": "$\\dfrac12$",
+     "steps": [
+      "$e^x=1+x+\\frac{x^2}{2}+o(x^2)$，分子 $\\sim\\frac{x^2}{2}$。",
+      "原式 $=\\frac12$。"
+     ],
+     "trap": "分子是 $e^x-1-x$，不是 $e^x-1$，展开要到 $x^2$ 项。"
+    },
+    {
+     "id": "k3-lhopital-v2",
+     "angle": "$\\infty-\\infty$：通分",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{x\\to0}\\left(\\dfrac1{\\sin x}-\\dfrac1x\\right)=$ ______.",
+     "answer": "$0$",
+     "steps": [
+      "通分：$\\frac{x-\\sin x}{x\\sin x}$。",
+      "$x-\\sin x\\sim\\frac{x^3}{6}$，$x\\sin x\\sim x^2$。",
+      "原式 $=\\lim\\limits\\frac{x^3/6}{x^2}=\\lim\\limits\\frac{x}{6}=0$。"
+     ],
+     "trap": "通分后先用等价无穷小化简，别直接洛必达三次。"
+    },
+    {
+     "id": "k3-lhopital-v3",
+     "angle": "指对混合型：分母等价替换（名校真题风格）",
+     "type": "填空",
+     "exam": "武汉大学第一学期高等数学B1 期末题型改编",
+     "stem": "$\\lim\\limits_{x\\to0}\\dfrac{\\ln(1+x+x^2)-x}{e^{\\cos x}-e}=$ ______.",
+     "answer": "$-\\dfrac1e$",
+     "steps": [
+      "分子：$\\ln(1+x+x^2)=x+x^2-\\frac{(x+x^2)^2}{2}+o(x^2)=x+\\frac{x^2}{2}+o(x^2)$，故分子 $\\sim\\frac{x^2}{2}$。",
+      "分母：$e^{\\cos x}-e=e(e^{\\cos x-1}-1)\\sim e(\\cos x-1)\\sim-\\frac e2x^2$。",
+      "原式 $=\\frac{1/2}{-e/2}=-\\frac1e$。"
+     ],
+     "trap": "$e^{\\cos x-1}-1\\sim\\cos x-1$，别把 $e$ 丢掉。"
+    }
+   ]
+  },
+  {
+   "id": "k3-1inf",
+   "chapter": 3,
+   "name": "$1^\\infty$ 型与含参等价无穷小",
+   "essence": "$1^\\infty$ 型：$u^v=e^{v\\ln u}$ 或凑 $(1+\\alpha)^{1/\\alpha}\\to e$，极限为 $e^{\\lim v(u-1)}$；含参等价题按定义写比值极限 $=1$。",
+   "angles": [
+    "$\\infty\\cdot0$ 型：$x(\\cos\\frac1x-1)$",
+    "含参等价无穷小：$(1+ax^2)^{1/3}-1\\sim\\cos x-1$",
+    "$1^\\infty$：重要极限反求参数 $a$",
+    "$1^\\infty$：重要极限凑指数",
+    "$1^\\infty$：取对数 $+$ 洛必达",
+    "$1^\\infty$ 与反三角函数（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch3-s1-q2",
+     "angle": "$\\infty\\cdot0$：$x(\\cos\\frac1x-1)\\to0$"
+    },
+    {
+     "id": "ch3-s1-q3",
+     "angle": "等价含参：$(1+ax^2)^{1/3}-1\\sim ax^2/3$"
+    },
+    {
+     "id": "ch3-s1-q4",
+     "angle": "$1^\\infty$：$\\left(\\frac{x+2a}{x-a}\\right)^x\\to e^{3a}=8$"
+    },
+    {
+     "id": "ch3-s2-q2",
+     "angle": "$1^\\infty$：$\\left(\\frac{2x+1}{2x-1}\\right)^{3x}=e^3$"
+    },
+    {
+     "id": "ch3-s2-q3",
+     "angle": "$1^\\infty$：$(\\sin x)^{\\tan x}$ 取对数"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k3-1inf-v1",
+     "angle": "$1^\\infty$：凑重要极限",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{x\\to0}(1-2x)^{\\frac1x}=$ ______.",
+     "answer": "$e^{-2}$",
+     "steps": [
+      "$(1-2x)^{\\frac1x}=[(1-2x)^{\\frac1{-2x}}]^{-2}$。",
+      "内层极限 $e$，故原式 $=e^{-2}$。"
+     ],
+     "trap": "指数配 $-2x$ 后，外面要乘 $-2$。"
+    },
+    {
+     "id": "k3-1inf-v2",
+     "angle": "$1^\\infty$：分子分母同除 $x$",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{x\\to\\infty}\\left(\\dfrac{3x+2}{3x-1}\\right)^{2x}=$ ______.",
+     "answer": "$e^2$",
+     "steps": [
+      "底数 $=\\frac{1+\\frac{2}{3x}}{1-\\frac{1}{3x}}$，$x\\to\\infty$ 时底数 $-1\\sim\\frac{2}{3x}+\\frac{1}{3x}=\\frac1x$。",
+      "$1^\\infty$ 型：原式 $=e^{\\lim 2x\\cdot\\frac1x}=e^2$。"
+     ],
+     "trap": "先化成 $1+u$ 形式再用 $e^{\\lim v\\cdot u}$。"
+    },
+    {
+     "id": "k3-1inf-v3",
+     "angle": "$1^\\infty$：反三角函数 $+$ 对数（名校真题风格）",
+     "type": "填空",
+     "exam": "北京大学《高等数学上A》2025 期末题型改编",
+     "stem": "$\\lim\\limits_{x\\to+\\infty}\\left(\\dfrac\\pi2-\\arctan x\\right)^{\\frac1{\\ln x}}=$ ______.",
+     "answer": "$e^{-1}$",
+     "steps": [
+      "恒等式：$\\frac\\pi2-\\arctan x=\\arctan\\frac1x$，故原式 $=\\exp\\left(\\lim\\limits_{x\\to+\\infty}\\frac{\\ln(\\arctan\\frac1x)}{\\ln x}\\right)$。",
+      "$x\\to+\\infty$ 时 $\\arctan\\frac1x\\sim\\frac1x$，$\\ln(\\arctan\\frac1x)=\\ln\\frac1x+o(1)=-\\ln x+o(1)$。",
+      "极限 $=e^{-1}$。"
+     ],
+     "trap": "先把 $\\frac\\pi2-\\arctan x$ 化成 $\\arctan\\frac1x$，再取对数。"
+    }
+   ]
+  },
+  {
+   "id": "k3-lagrange",
+   "chapter": 3,
+   "name": "中值定理与不等式证明",
+   "essence": "拉格朗日：$f(b)-f(a)=f'(\\xi)(b-a)$，用于把函数差/导数与单调、不等式联系起来；$f''>0\\Rightarrow f'$ 递增；罗尔定理：构造辅助函数后找两端点相等。",
+   "angles": [
+    "$f''>0$ 比较 $f'(0)$、$f'(1)$、$f(1)-f(0)$",
+    "不等式证明：$\\frac{x}{1+x}<\\ln(1+x)<x$",
+    "罗尔定理构造辅助函数（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch3-s0-q9",
+     "angle": "拉格朗日 $+$ 单调：$f(1)-f(0)=f'(\\xi)$ 夹在 $f'(0),f'(1)$ 间"
+    },
+    {
+     "id": "ch3-s4-q0",
+     "angle": "不等式：$\\ln(1+x)$ 用拉格朗日或单调性"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k3-lagrange-v1",
+     "angle": "不等式：$e^x>1+x$",
+     "type": "证明",
+     "stem": "证明：当 $x>0$ 时，$e^x>1+x$.",
+     "answer": "见解析",
+     "steps": [
+      "设 $f(x)=e^x-1-x$，$f(0)=0$。",
+      "$f'(x)=e^x-1>0$（$x>0$），故 $f$ 在 $[0,+\\infty)$ 上严格递增。",
+      "$x>0$ 时 $f(x)>f(0)=0$，即 $e^x>1+x$。"
+     ],
+     "trap": "构造函数后要说明单调区间与端点值。"
+    },
+    {
+     "id": "k3-lagrange-v2",
+     "angle": "拉格朗日：$\\arctan$ 差的估计",
+     "type": "证明",
+     "stem": "证明：对任意实数 $a,b$，有 $|\\arctan a-\\arctan b|\\le|a-b|$.",
+     "answer": "见解析",
+     "steps": [
+      "$a=b$ 时显然成立。",
+      "$a\\ne b$ 时，设 $f(x)=\\arctan x$，在 $a,b$ 之间用拉格朗日中值定理：$\\arctan a-\\arctan b=\\frac1{1+\\xi^2}(a-b)$。",
+      "$\\left|\\frac1{1+\\xi^2}\\right|\\le1$，取绝对值即得。"
+     ],
+     "trap": "先验证在区间上连续可导，再套公式。"
+    },
+    {
+     "id": "k3-lagrange-v3",
+     "angle": "罗尔定理：构造 $\\ln x\\cdot f(x)$（名校真题风格）",
+     "type": "证明",
+     "exam": "武汉大学第一学期高等数学B1 期末题型改编",
+     "stem": "设函数 $f(x)$ 在 $[1,2]$ 上连续，在 $(1,2)$ 内可导，且 $f(2)=0$. 证明：至少存在一点 $\\xi\\in(1,2)$，使得 $\\xi\\ln\\xi\\,f'(\\xi)+f(\\xi)=0$.",
+     "answer": "见解析",
+     "steps": [
+      "令 $F(x)=\\ln x\\cdot f(x)$，则 $F$ 在 $[1,2]$ 连续、$(1,2)$ 可导。",
+      "$F(1)=\\ln1\\cdot f(1)=0$，$F(2)=\\ln2\\cdot f(2)=0$。",
+      "由罗尔定理，存在 $\\xi\\in(1,2)$ 使 $F'(\\xi)=0$，即 $\\frac{f(\\xi)}{\\xi}+\\ln\\xi\\,f'(\\xi)=0$。",
+      "两边乘 $\\xi$：$\\xi\\ln\\xi\\,f'(\\xi)+f(\\xi)=0$。"
+     ],
+     "trap": "由结论反推辅助函数：把 $f'(\\xi)+\\frac1\\xi\\ln\\xi\\,f(\\xi)$? 先除以 $\\xi$ 得 $f'(\\xi)+\\frac{f(\\xi)}{\\xi\\ln\\xi}=0$，故 $F=\\ln x\\cdot f(x)$。"
+    }
+   ]
+  },
+  {
+   "id": "k3-optimize",
+   "chapter": 3,
+   "name": "闭区间最值与最值应用题",
+   "essence": "闭区间最值：比较驻点、不可导点与端点函数值；应用题先建目标函数（单变量）$\\to$ 求导找驻点 $\\to$ 判断最大/最小 $\\to$ 作答。",
+   "angles": [
+    "经济应用：租金收益最大化",
+    "闭区间最值：比较驻点与端点",
+    "几何应用：球内接圆柱体积最大",
+    "几何应用：圆锥漏斗体积最大"
+   ],
+   "questions": [
+    {
+     "id": "ch3-s3-q2",
+     "angle": "应用：租金收益 $R(x)$ 求最大值"
+    },
+    {
+     "id": "ch3-s3-q3",
+     "angle": "闭区间最值：$y=x^4-8x^2+2$ 在 $(-1,3)$"
+    },
+    {
+     "id": "ch3-s5-q0",
+     "angle": "球内接圆柱：$V(h)$ 最大"
+    },
+    {
+     "id": "ch3-s5-q1",
+     "angle": "圆锥漏斗：$V(h)$ 最大"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k3-optimize-v1",
+     "angle": "闭区间最值：三次函数",
+     "type": "填空",
+     "stem": "函数 $y=x^3-3x^2+1$ 在 $[-1,3]$ 上的最大值为 ______，最小值为 ______.",
+     "answer": "$1,\\ -3$",
+     "steps": [
+      "$y'=3x^2-6x=3x(x-2)$，驻点 $x=0,2$。",
+      "$y(-1)=-3$，$y(0)=1$，$y(2)=-3$，$y(3)=1$。",
+      "最大 $1$，最小 $-3$。"
+     ],
+     "trap": "闭区间最值必须比较端点。"
+    },
+    {
+     "id": "k3-optimize-v2",
+     "angle": "几何应用：周长定值面积最大",
+     "type": "计算",
+     "stem": "用长为 $L$ 的铁丝围成一个矩形，问长、宽各为多少时面积最大？最大面积是多少？",
+     "answer": "长 $=$ 宽 $=\\dfrac L4$ 时面积最大，最大面积 $\\dfrac{L^2}{16}$",
+     "steps": [
+      "设长为 $x$，宽为 $\\frac L2-x$，$0<x<\\frac L2$，面积 $S=x(\\frac L2-x)$。",
+      "$S'=\\frac L2-2x=0\\Rightarrow x=\\frac L4$，且 $S''=-2<0$ 为极大值点。",
+      "长 $=$ 宽 $=\\frac L4$（正方形）时 $S_{\\max}=\\frac{L^2}{16}$。"
+     ],
+     "trap": "写定义域并验证是最大值。"
+    }
+   ]
+  },
+  {
+   "id": "k4-concept",
+   "chapter": 4,
+   "name": "原函数与不定积分的概念",
+   "essence": "$F'=f\\Leftrightarrow F$ 是 $f$ 的一个原函数；$\\int f(x)dx=F(x)+C$；求导与积分互逆（$\\int f\\,dx$ 的导数 $=f$；$\\int F'\\,dx=F+C$）；任意两个原函数相差常数。",
+   "angles": [
+    "概念辨析：成立的关系式",
+    "已知导函数求原函数/原函数再积分",
+    "由不定积分结果反求被积函数",
+    "两原函数之差为常数",
+    "由积分结果求 $f(x)$（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch4-s0-q0",
+     "angle": "式子成立判定：求导/积分互逆"
+    },
+    {
+     "id": "ch4-s0-q2",
+     "angle": "$f'=\\sin x\\Rightarrow f(x)=-\\cos x+C$，再求原函数"
+    },
+    {
+     "id": "ch4-s0-q3",
+     "angle": "$\\int f\\,dx=x\\ln x+c\\Rightarrow f=(x\\ln x)'$"
+    },
+    {
+     "id": "ch4-s0-q4",
+     "angle": "$F,G$ 都是原函数 $\\Rightarrow F-G=C$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k4-concept-v1",
+     "angle": "求导与积分互逆：求 $f'(x)$",
+     "type": "填空",
+     "stem": "已知 $\\int f(x)\\,dx=\\sin x+C$，则 $f'(x)=$ ______.",
+     "answer": "$-\\sin x$",
+     "steps": [
+      "两边求导：$f(x)=\\cos x$。",
+      "再求导：$f'(x)=-\\sin x$。"
+     ],
+     "trap": "先由积分关系求 $f$，再求导；顺序别弄反。"
+    },
+    {
+     "id": "k4-concept-v2",
+     "angle": "原函数结构",
+     "type": "填空",
+     "stem": "设 $F(x)$、$G(x)$ 都是 $f(x)$ 在区间 $I$ 上的原函数，则 $F(x)-G(x)=$ ______.",
+     "answer": "常数 $C$",
+     "steps": [
+      "$F'=f$，$G'=f$，故 $(F-G)'=0$。",
+      "在区间上导数为 $0$ 的函数是常数，$F-G=C$。"
+     ],
+     "trap": "结论要写“常数”两字。"
+    },
+    {
+     "id": "k4-concept-v3",
+     "angle": "由不定积分结果求被积函数（名校真题风格）",
+     "type": "填空",
+     "exam": "同济大学《高等数学（上）》期末题型改编",
+     "stem": "若 $\\int f(x)\\,dx=\\sin 2x+C$，则 $f(x)=$ ______.",
+     "answer": "$2\\cos 2x$",
+     "steps": [
+      "两边对 $x$ 求导：$f(x)=(\\sin 2x)'=2\\cos 2x$。"
+     ],
+     "trap": "$\\sin 2x$ 求导要乘内层 $2$。"
+    }
+   ]
+  },
+  {
+   "id": "k4-formula",
+   "chapter": 4,
+   "name": "基本积分公式与直接积分",
+   "essence": "背准基本公式（尤其 $\\frac1{1+x^2}\\to\\arctan$、$\\frac1x\\to\\ln|x|$）；分子是多项式之和就拆项；三角高次用降幂/恒等变形。",
+   "angles": [
+    "公式 $+$ 凑微分：$\\int\\frac{dx}{1+9x^2}$",
+    "基本积分公式纠错",
+    "分式拆项：$\\int\\frac{3-\\sqrt{x^3}+x\\sin x}{x}dx$",
+    "三角降幂：$\\int\\sin^2x\\,dx$"
+   ],
+   "questions": [
+    {
+     "id": "ch4-s0-q5",
+     "angle": "公式：$\\int\\frac{dx}{1+9x^2}=\\frac13\\arctan(3x)+C$"
+    },
+    {
+     "id": "ch4-s0-q8",
+     "angle": "公式纠错（一）"
+    },
+    {
+     "id": "ch4-s0-q9",
+     "angle": "公式纠错（二）"
+    },
+    {
+     "id": "ch4-s1-q1",
+     "angle": "拆项：逐项积分"
+    },
+    {
+     "id": "ch4-s1-q3",
+     "angle": "降幂：$\\sin^2x=\\frac{1-\\cos2x}{2}$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k4-formula-v1",
+     "angle": "直接积分：逐项拆",
+     "type": "计算",
+     "stem": "求 $\\int\\left(\\dfrac1x+e^x\\right)dx$.",
+     "answer": "$\\ln|x|+e^x+C$",
+     "steps": [
+      "逐项积分：$\\int\\frac1x dx=\\ln|x|+C_1$，$\\int e^xdx=e^x+C_2$。",
+      "合并：$\\ln|x|+e^x+C$。"
+     ],
+     "trap": "$\\frac1x$ 的积分是 $\\ln|x|$，绝对值别丢；加 $C$。"
+    },
+    {
+     "id": "k4-formula-v2",
+     "angle": "三角恒等变形后积分",
+     "type": "计算",
+     "stem": "求 $\\int\\tan^2x\\,dx$.",
+     "answer": "$\\tan x-x+C$",
+     "steps": [
+      "$\\tan^2x=\\sec^2x-1$。",
+      "$\\int(\\sec^2x-1)dx=\\tan x-x+C$。"
+     ],
+     "trap": "别把 $\\tan^2x$ 当成 $\\sec^2x$。"
+    }
+   ]
+  },
+  {
+   "id": "k4-sub1",
+   "chapter": 4,
+   "name": "第一类换元法（凑微分）",
+   "essence": "看到 $f(\\varphi(x))\\varphi'(x)$ 就凑 $d\\varphi$：$\\int f(\\varphi)d\\varphi$；熟记 $x\\,dx=\\frac12d(x^2)$、$\\frac{dx}{x}=d\\ln|x|$、$e^xdx=d(e^x)$。",
+   "angles": [
+    "抽象：$\\int\\varphi(3x)dx$",
+    "抽象：$\\int x f(x^2)dx$",
+    "复合：$\\int\\frac{f'(\\ln x)}{x}dx$",
+    "分式：$\\int\\frac{dx}{e^x+e^{-x}}$",
+    "$\\int x\\sin(x^2)dx$",
+    "$\\int\\frac{dx}{1+e^x}$",
+    "$\\int\\frac{x}{\\sqrt{a^2-x^2}}dx$",
+    "反三角复合凑微分（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch4-s0-q1",
+     "angle": "抽象凑微分：$d(3x)$"
+    },
+    {
+     "id": "ch4-s0-q6",
+     "angle": "抽象：$x\\,dx=\\frac12d(x^2)$"
+    },
+    {
+     "id": "ch4-s0-q7",
+     "angle": "$f'(\\ln x)/x$：凑 $d(\\ln x)$"
+    },
+    {
+     "id": "ch4-s1-q0",
+     "angle": "上下同乘 $e^x$：$\\int\\frac{e^x}{e^{2x}+1}dx$"
+    },
+    {
+     "id": "ch4-s1-q2",
+     "angle": "$x\\sin x^2$：凑 $d(x^2)$"
+    },
+    {
+     "id": "ch4-s1-q7",
+     "angle": "$\\frac1{1+e^x}=1-\\frac{e^x}{1+e^x}$"
+    },
+    {
+     "id": "ch4-s1-q10",
+     "angle": "$x/\\sqrt{a^2-x^2}$：凑 $d(a^2-x^2)$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k4-sub1-v1",
+     "angle": "指数复合：$\\int xe^{x^2}dx$",
+     "type": "计算",
+     "stem": "求 $\\int xe^{x^2}\\,dx$.",
+     "answer": "$\\dfrac12e^{x^2}+C$",
+     "steps": [
+      "$x\\,dx=\\frac12d(x^2)$。",
+      "原式 $=\\frac12\\int e^{x^2}d(x^2)=\\frac12e^{x^2}+C$。"
+     ],
+     "trap": "前面系数 $\\frac12$ 别丢。"
+    },
+    {
+     "id": "k4-sub1-v2",
+     "angle": "三角凑微分：$\\int\\sin^3x\\cos x\\,dx$",
+     "type": "计算",
+     "stem": "求 $\\int\\sin^3x\\cos x\\,dx$.",
+     "answer": "$\\dfrac14\\sin^4x+C$",
+     "steps": [
+      "$\\cos x\\,dx=d(\\sin x)$。",
+      "原式 $=\\int u^3du=\\frac14u^4+C=\\frac14\\sin^4x+C$。"
+     ],
+     "trap": "凑 $d(\\sin x)$ 后按幂函数积分。"
+    },
+    {
+     "id": "k4-sub1-v3",
+     "angle": "反三角复合凑微分（名校真题风格）",
+     "type": "计算",
+     "exam": "武汉大学《高等数学J》第一学期期末题型改编",
+     "stem": "求 $\\int\\dfrac{\\arccos 3x}{\\sqrt{1-9x^2}}\\,dx$.",
+     "answer": "$-\\dfrac16(\\arccos 3x)^2+C$",
+     "steps": [
+      "$d(\\arccos 3x)=-\\frac{3}{\\sqrt{1-9x^2}}dx$，故 $\\frac{dx}{\\sqrt{1-9x^2}}=-\\frac13d(\\arccos 3x)$。",
+      "原式 $=-\\frac13\\int u\\,du=-\\frac16u^2+C=-\\frac16(\\arccos 3x)^2+C$。"
+     ],
+     "trap": "$\\arccos$ 的导数是负的，别丢负号与 $\\frac13$。"
+    }
+   ]
+  },
+  {
+   "id": "k4-sub2",
+   "chapter": 4,
+   "name": "第二类换元法（根式代换）",
+   "essence": "被积函数含 $\\sqrt{ax+b}$ 时令 $t=\\sqrt{ax+b}$ 去根号；含 $\\sqrt{a^2-x^2}$ 用三角代换 $x=a\\sin t$，最后回代。",
+   "angles": [
+    "根式代换 $t=\\sqrt x$：$\\int\\frac{dx}{1+\\sqrt x}$"
+   ],
+   "questions": [
+    {
+     "id": "ch4-s1-q8",
+     "angle": "$t=\\sqrt x$：$dx=2t\\,dt$，分子有理化"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k4-sub2-v1",
+     "angle": "根式代换 $t=\\sqrt{x+1}$",
+     "type": "计算",
+     "stem": "求 $\\int\\dfrac{dx}{1+\\sqrt{x+1}}$.",
+     "answer": "$2\\left(\\sqrt{x+1}-\\ln(1+\\sqrt{x+1})\\right)+C$",
+     "steps": [
+      "令 $t=\\sqrt{x+1}$，$x=t^2-1$，$dx=2t\\,dt$。",
+      "原式 $=\\int\\frac{2t}{1+t}dt=2\\int\\left(1-\\frac1{1+t}\\right)dt=2(t-\\ln|1+t|)+C$。",
+      "回代 $t=\\sqrt{x+1}$。"
+     ],
+     "trap": "换元后要回代，最后加 $C$。"
+    },
+    {
+     "id": "k4-sub2-v2",
+     "angle": "根式代换 $t=\\sqrt x$（分母 $x+\\sqrt x$）",
+     "type": "计算",
+     "stem": "求 $\\int\\dfrac{dx}{x+\\sqrt{x}}$（$x>0$）.",
+     "answer": "$2\\ln(1+\\sqrt{x})+C$",
+     "steps": [
+      "令 $t=\\sqrt x$，$x=t^2$，$dx=2t\\,dt$。",
+      "原式 $=\\int\\frac{2t}{t^2+t}dt=2\\int\\frac{dt}{t+1}=2\\ln(1+t)+C$。",
+      "回代：$2\\ln(1+\\sqrt x)+C$。"
+     ],
+     "trap": "别忘 $dx=2t\\,dt$ 的 $2t$。"
+    }
+   ]
+  },
+  {
+   "id": "k4-parts",
+   "chapter": 4,
+   "name": "分部积分法",
+   "essence": "$\\int u\\,dv=uv-\\int v\\,du$，按“反对幂指三”选 $u$（反三角/对数优先当 $u$）；循环积分移项；抽象原函数结合题意先求 $f$。",
+   "angles": [
+    "$\\int xe^xdx$：幂 $\\times$ 指数",
+    "$\\int x\\ln x\\,dx$：幂 $\\times$ 对数",
+    "抽象：$f$ 的一个原函数为 $x\\ln x$，求 $\\int xf'(x)dx$",
+    "抽象：求 $\\int xf(x)dx$"
+   ],
+   "questions": [
+    {
+     "id": "ch4-s1-q4",
+     "angle": "$\\int xe^xdx$：$u=x,\\ dv=e^xdx$"
+    },
+    {
+     "id": "ch4-s1-q5",
+     "angle": "$\\int x\\ln x\\,dx$：$u=\\ln x$"
+    },
+    {
+     "id": "ch4-s1-q6",
+     "angle": "抽象：$f=(x\\ln x)'=\\ln x+1$，$\\int xf'(x)dx$"
+    },
+    {
+     "id": "ch4-s1-q9",
+     "angle": "抽象：先求 $f=\\ln x+1$ 再分部"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k4-parts-v1",
+     "angle": "幂 $\\times$ 三角：$\\int x\\cos x\\,dx$",
+     "type": "计算",
+     "stem": "求 $\\int x\\cos x\\,dx$.",
+     "answer": "$x\\sin x+\\cos x+C$",
+     "steps": [
+      "$u=x$，$dv=\\cos x\\,dx\\Rightarrow v=\\sin x$。",
+      "原式 $=x\\sin x-\\int\\sin x\\,dx=x\\sin x+\\cos x+C$。"
+     ],
+     "trap": "两次分部后符号：$-\\int\\sin x\\,dx=+\\cos x$。"
+    },
+    {
+     "id": "k4-parts-v2",
+     "angle": "只有对数：$\\int\\ln x\\,dx$",
+     "type": "计算",
+     "stem": "求 $\\int\\ln x\\,dx$.",
+     "answer": "$x\\ln x-x+C$",
+     "steps": [
+      "令 $u=\\ln x$，$dv=dx$。",
+      "原式 $=x\\ln x-\\int x\\cdot\\frac1x dx=x\\ln x-x+C$。"
+     ],
+     "trap": "把 $\\ln x$ 看成 $\\ln x\\cdot1$，用分部。"
+    }
+   ]
+  },
+  {
+   "id": "k4-rational",
+   "chapter": 4,
+   "name": "有理函数积分（假分式拆分/配方）",
+   "essence": "分子次数 $\\ge$ 分母次数先多项式除法（或凑项），化成多项式 $+$ 真分式；再逐项积分；分母二次不可约时配方成 $\\arctan$。",
+   "angles": [
+    "假分式拆项：$\\frac{x^4}{1+x^2}$",
+    "假分式拆项：$\\frac{x^2}{1+x}$",
+    "一次式/二次配方（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch4-s1-q11",
+     "angle": "$\\frac{x^4}{1+x^2}$：$x^2-1+\\frac{1}{1+x^2}$"
+    },
+    {
+     "id": "ch4-s1-q12",
+     "angle": "$\\frac{x^2}{1+x}$：$x-1+\\frac{1}{1+x}$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k4-rational-v1",
+     "angle": "简单约分：分子可因式分解",
+     "type": "计算",
+     "stem": "求 $\\int\\dfrac{x^2-1}{x+1}\\,dx$.",
+     "answer": "$\\dfrac{x^2}{2}-x+C$",
+     "steps": [
+      "$\\frac{x^2-1}{x+1}=x-1$（$x\\ne-1$）。",
+      "原式 $=\\int(x-1)dx=\\frac{x^2}{2}-x+C$。"
+     ],
+     "trap": "先约分再积分，别硬拆。"
+    },
+    {
+     "id": "k4-rational-v2",
+     "angle": "假分式：凑分母",
+     "type": "计算",
+     "stem": "求 $\\int\\dfrac{x^3}{x^2+1}\\,dx$.",
+     "answer": "$\\dfrac{x^2}{2}-\\dfrac12\\ln(x^2+1)+C$",
+     "steps": [
+      "$\\frac{x^3}{x^2+1}=x-\\frac{x}{x^2+1}$。",
+      "原式 $=\\frac{x^2}{2}-\\frac12\\ln(x^2+1)+C$。"
+     ],
+     "trap": "$\\int\\frac{x}{x^2+1}dx=\\frac12\\ln(x^2+1)$，系数 $\\frac12$。"
+    },
+    {
+     "id": "k4-rational-v3",
+     "angle": "分母配方：一次式 $+$ 二次不可约（名校真题风格）",
+     "type": "计算",
+     "exam": "武汉大学《高等数学上A》2024-2025 期末题型改编",
+     "stem": "求 $\\int\\dfrac{x-2}{x^2+2x+2}\\,dx$.",
+     "answer": "$\\dfrac12\\ln(x^2+2x+2)-3\\arctan(x+1)+C$",
+     "steps": [
+      "分母配方：$x^2+2x+2=(x+1)^2+1$；分子凑成 $x-2=(x+1)-3$。",
+      "原式 $=\\int\\frac{x+1}{(x+1)^2+1}dx-3\\int\\frac{dx}{(x+1)^2+1}$。",
+      "$=\\frac12\\ln(x^2+2x+2)-3\\arctan(x+1)+C$。"
+     ],
+     "trap": "分子先凑成 $(x+1)$ 的倍数，再分成对数项与 $\\arctan$ 项。"
+    }
+   ]
+  },
+  {
+   "id": "k5-concept",
+   "chapter": 5,
+   "name": "定积分的概念、几何意义与比较",
+   "essence": "定积分是带符号面积：$x$ 轴上方为正、下方为负；几何意义常用来算圆/绝对值面积；比较大小看被积函数在区间上的大小（保号性）。",
+   "angles": [
+    "几何意义：曲边梯形面积的代数和",
+    "绝对值函数：分段求面积",
+    "圆面积：$\\int_0^1\\sqrt{1-x^2}dx$",
+    "比较大小：$I_1=\\int\\ln x$，$I_2=\\int\\ln^2x$",
+    "奇偶性比较积分大小（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch5-s0-q0",
+     "angle": "概念：定积分 $=$ 面积的代数和（有正负）"
+    },
+    {
+     "id": "ch5-s0-q1",
+     "angle": "$|x|$ 在 $[-1,2]$：拆成 $[-1,0]$ 与 $[0,2]$"
+    },
+    {
+     "id": "ch5-s0-q5",
+     "angle": "几何意义：四分之一单位圆面积"
+    },
+    {
+     "id": "ch5-s1-q7",
+     "angle": "比较：$1\\le x\\le2$ 时 $\\ln^2x<\\ln x$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k5-concept-v1",
+     "angle": "绝对值函数：分段相加",
+     "type": "填空",
+     "stem": "$\\int_{-2}^{2}|x-1|\\,dx=$ ______.",
+     "answer": "$5$",
+     "steps": [
+      "在 $x=1$ 处分段：$\\int_{-2}^1(1-x)dx=\\frac92$。",
+      "$\\int_1^2(x-1)dx=\\frac12$。",
+      "和 $=\\frac92+\\frac12=5$。"
+     ],
+     "trap": "分段后各段被积函数取正（绝对值）。"
+    },
+    {
+     "id": "k5-concept-v2",
+     "angle": "几何意义：四分之一圆",
+     "type": "填空",
+     "stem": "$\\int_0^1\\sqrt{1-x^2}\\,dx=$ ______.",
+     "answer": "$\\dfrac\\pi4$",
+     "steps": [
+      "$y=\\sqrt{1-x^2}$ 是单位圆上半圆，$x\\in[0,1]$ 为第一象限四分之一圆。",
+      "面积 $=\\frac14\\pi\\cdot1^2=\\frac\\pi4$。"
+     ],
+     "trap": "用几何意义比找原函数更快。"
+    },
+    {
+     "id": "k5-concept-v3",
+     "angle": "奇偶性比较积分大小（名校真题风格）",
+     "type": "选择",
+     "exam": "上海交通大学《高等数学A》第一学期期末（2025）题型改编",
+     "stem": "设 $I_1=\\int_{-\\frac\\pi2}^{\\frac\\pi2}\\frac{\\sin x}{1+x^2}\\cos^4x\\,dx$，$I_2=\\int_{-\\frac\\pi2}^{\\frac\\pi2}(\\sin^3x+\\cos^4x)dx$，$I_3=\\int_{-\\frac\\pi2}^{\\frac\\pi2}(x^2\\sin^3x-\\cos^4x)dx$，则（ ）.<br>A. $I_2<I_3<I_1$　B. $I_1<I_3<I_2$　C. $I_2<I_1<I_3$　D. $I_3<I_1<I_2$",
+     "answer": "D（$I_3<I_1<I_2$）",
+     "steps": [
+      "对称区间：$I_1$ 被积函数为奇函数 $\\Rightarrow I_1=0$。",
+      "$I_2$ 中 $\\sin^3x$ 为奇函数积分为 $0$，$I_2=\\int_{-\\pi/2}^{\\pi/2}\\cos^4x\\,dx>0$。",
+      "$I_3$ 中 $x^2\\sin^3x$ 为奇函数积分为 $0$，$I_3=-\\int_{-\\pi/2}^{\\pi/2}\\cos^4x\\,dx=-I_2<0$。",
+      "故 $I_3<I_1<I_2$，选 D。"
+     ],
+     "trap": "先判断奇偶：奇函数在对称区间积分为 $0$。"
+    }
+   ]
+  },
+  {
+   "id": "k5-varupper",
+   "chapter": 5,
+   "name": "变上限积分求导与极限",
+   "essence": "$\\frac{d}{dx}\\int_a^{\\varphi(x)}f(t)dt=f(\\varphi(x))\\varphi'(x)$；下限为函数要带负号；上下限都是函数：$f(\\psi)\\psi'-f(\\varphi)\\varphi'$；$\\int_0^x(x-t)f(t)dt$ 先拆出 $x$ 再求导。",
+   "angles": [
+    "$\\frac00$ 型：变上限$/x$ 用洛必达",
+    "下限复合：$F(x)=\\int_{x^2}^1f(t)dt$",
+    "上限复合：$F(x)=\\int_0^{e^{-x}}f(t)dt$",
+    "上下限都是函数：$\\int_{x^2}^xf(t)dt$",
+    "$G(x)=\\int_a^{x^2}\\sin t\\,dt$",
+    "含 $x$ 的变上限：$\\int_0^x(x-t)f(t)dt$ 求 $F''$",
+    "极限：$\\lim\\frac{\\int_a^x f}{x-a}=f(a)$",
+    "交换积分次序/分部（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch5-s0-q2",
+     "angle": "$\\frac00$ 型：$\\frac{\\int_0^x\\cos t^2dt}{x}$ 用洛必达"
+    },
+    {
+     "id": "ch5-s0-q3",
+     "angle": "下限复合：$F(x)=\\int_{x^2}^1f(t)dt$"
+    },
+    {
+     "id": "ch5-s0-q6",
+     "angle": "上限复合：$F(x)=\\int_0^{e^{-x}}f(t)dt$"
+    },
+    {
+     "id": "ch5-s0-q10",
+     "angle": "上下限都是函数：$\\int_{x^2}^xf(t)dt$"
+    },
+    {
+     "id": "ch5-s1-q4",
+     "angle": "$G(x)=\\int_a^{x^2}\\sin t\\,dt$"
+    },
+    {
+     "id": "ch5-s3-q0",
+     "angle": "含 $x$ 的变上限：$\\int_0^x(x-t)f(t)dt$ 求 $F''$"
+    },
+    {
+     "id": "ch5-s3-q3",
+     "angle": "极限：$\\lim\\limits_{x\\to a^+}\\frac{\\int_a^xf(t)dt}{x-a}=f(a)$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k5-varupper-v1",
+     "angle": "上限复合函数求导",
+     "type": "填空",
+     "stem": "设 $F(x)=\\int_0^{x^2}\\cos t\\,dt$，则 $F'(x)=$ ______.",
+     "answer": "$2x\\cos x^2$",
+     "steps": [
+      "上限 $\\varphi(x)=x^2$，$\\varphi'(x)=2x$。",
+      "$F'(x)=\\cos(x^2)\\cdot2x$。"
+     ],
+     "trap": "别漏乘上限的导数 $2x$。"
+    },
+    {
+     "id": "k5-varupper-v2",
+     "angle": "变上限 $+$ 洛必达：$\\frac00$",
+     "type": "填空",
+     "stem": "$\\lim\\limits_{x\\to0}\\dfrac{\\int_0^x\\sin t\\,dt}{x^2}=$ ______.",
+     "answer": "$\\dfrac12$",
+     "steps": [
+      "$\\frac00$ 型，洛必达：$\\frac{\\sin x}{2x}$。",
+      "$\\frac{\\sin x}{2x}\\to\\frac12$。"
+     ],
+     "trap": "分母求导是 $2x$，不是 $2$。"
+    },
+    {
+     "id": "k5-varupper-v3",
+     "angle": "变上限积分 $+$ 分部积分（名校真题风格）",
+     "type": "计算",
+     "exam": "武汉大学第一学期高等数学B1 期末题型改编",
+     "stem": "设 $f(x)=\\int_{x^2}^1e^{-t^2}\\,dt$，计算定积分 $\\int_0^1xf(x)\\,dx$.",
+     "answer": "$\\dfrac14\\left(1-\\dfrac1e\\right)$",
+     "steps": [
+      "分部：$\\int_0^1xf(x)dx=\\frac12\\int_0^1f(x)d(x^2)=\\frac12[x^2f(x)]_0^1-\\frac12\\int_0^1x^2f'(x)dx$。",
+      "$f(1)=0$；$f'(x)=-e^{-x^4}\\cdot2x$。",
+      "原式 $=-\\frac12\\int_0^1x^2(-2xe^{-x^4})dx=\\int_0^1x^3e^{-x^4}dx$。",
+      "令 $u=x^4$：$=\\frac14\\int_0^1e^{-u}du=\\frac14(1-\\frac1e)$。"
+     ],
+     "trap": "先分部把 $f$ 变成 $f'$，再用 $f'(x)=-2xe^{-x^4}$。"
+    }
+   ]
+  },
+  {
+   "id": "k5-varapp",
+   "chapter": 5,
+   "name": "变上限综合（方程、单调极值）",
+   "essence": "含变上限的方程：两边求导把积分方程变成微分关系；变上限函数的单调性/极值：求导看 $f(x)$ 的符号，注意定义域。",
+   "angles": [
+    "积分方程求函数值：$\\int_0^{x^3}f(t)dt=x$ 求 $f(8)$",
+    "变上限函数的单调区间与极值"
+   ],
+   "questions": [
+    {
+     "id": "ch5-s2-q2",
+     "angle": "方程：求导 $f(x^3)\\cdot3x^2=1$ 再代 $x=2$"
+    },
+    {
+     "id": "ch5-s5-q0",
+     "angle": "单调/极值：$f'(x)=xe^{-x^2/2}$，看符号"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k5-varapp-v1",
+     "angle": "积分方程：求导后解出 $f$",
+     "type": "填空",
+     "stem": "设 $f(x)$ 连续，且 $\\int_0^{x^2}f(t)\\,dt=x^4$，则 $f(1)=$ ______.",
+     "answer": "$2$",
+     "steps": [
+      "两边对 $x$ 求导：$f(x^2)\\cdot2x=4x^3$。",
+      "$f(x^2)=2x^2$，令 $u=x^2$ 得 $f(u)=2u$。",
+      "$f(1)=2$。"
+     ],
+     "trap": "求导后要把上限 $x^2$ 换元才能得 $f(x)$。"
+    },
+    {
+     "id": "k5-varapp-v2",
+     "angle": "变上限函数求极值",
+     "type": "计算",
+     "stem": "求 $f(x)=\\int_0^x(t-1)e^t\\,dt$ 的极小值.",
+     "answer": "极小值 $2-e$（$x=1$）",
+     "steps": [
+      "$f'(x)=(x-1)e^x=0\\Rightarrow x=1$。",
+      "$x<1$ 时 $f'<0$，$x>1$ 时 $f'>0$，故 $x=1$ 为极小值点。",
+      "$f(1)=\\int_0^1(t-1)e^tdt=[(t-2)e^t]_0^1=2-e$。"
+     ],
+     "trap": "极值是函数值 $f(1)$，不是 $x=1$。"
+    }
+   ]
+  },
+  {
+   "id": "k5-sym",
+   "chapter": 5,
+   "name": "对称区间奇偶性与周期性",
+   "essence": "$[-a,a]$ 上奇函数积分为 $0$，偶函数为 $2\\int_0^a$；周期函数一个周期上的积分与起点无关；复杂奇偶先用恒等变形看出。",
+   "angles": [
+    "奇函数 $\\times$ 偶函数：$\\int_{-1}^1x^3\\cos\\frac x2dx$",
+    "奇函数：$\\int_{-\\pi}^{\\pi}x^4\\sin x\\,dx$",
+    "周期函数：$\\int_a^{a+l}f$ 与 $a$ 无关（证明）"
+   ],
+   "questions": [
+    {
+     "id": "ch5-s0-q11",
+     "angle": "奇偶：$x^3$ 奇 $\\times\\cos\\frac x2$ 偶 $=$ 奇 $\\to0$"
+    },
+    {
+     "id": "ch5-s1-q2",
+     "angle": "奇偶：$x^4$ 偶 $\\times\\sin x$ 奇 $=$ 奇 $\\to0$"
+    },
+    {
+     "id": "ch5-s4-q1",
+     "angle": "周期：拆区间 $+$ 换元 $+$ 周期性"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k5-sym-v1",
+     "angle": "奇偶拆分：奇次项为 $0$",
+     "type": "填空",
+     "stem": "$\\int_{-1}^{1}(x^5+x^2)\\,dx=$ ______.",
+     "answer": "$\\dfrac23$",
+     "steps": [
+      "$x^5$ 是奇函数，$\\int_{-1}^1x^5dx=0$。",
+      "$x^2$ 是偶函数：$2\\int_0^1x^2dx=2\\cdot\\frac13=\\frac23$。"
+     ],
+     "trap": "先看奇偶再积分，不要逐项硬算。"
+    },
+    {
+     "id": "k5-sym-v2",
+     "angle": "奇偶拆分：三角 $+$ 幂",
+     "type": "填空",
+     "stem": "$\\int_{-\\frac\\pi2}^{\\frac\\pi2}(\\sin x+\\cos x)\\,dx=$ ______.",
+     "answer": "$2$",
+     "steps": [
+      "$\\sin x$ 奇，积分为 $0$；$\\cos x$ 偶。",
+      "原式 $=2\\int_0^{\\pi/2}\\cos xdx=2[\\sin x]_0^{\\pi/2}=2$。"
+     ],
+     "trap": "偶函数对称区间积分为 $2$ 倍半区间。"
+    }
+   ]
+  },
+  {
+   "id": "k5-proof",
+   "chapter": 5,
+   "name": "定积分证明（区间再现/零点唯一/奇偶）",
+   "essence": "区间再现：令 $t=a+b-x$（或 $t=1-x$）换元，积分值不变，常用来证对称/化简；方程根唯一：零点定理 $+$ 单调性；积分定义的偶函数：拆开积分、换元 $t=-u$ 验证 $\\varphi(-x)=\\varphi(x)$。",
+   "angles": [
+    "区间再现：$\\int_0^1f(x)dx=\\int_0^1f(1-x)dx$",
+    "零点定理 $+$ 单调性：含变上限的方程唯一根",
+    "变上限积分函数的奇偶性（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch5-s4-q0",
+     "angle": "证明：令 $t=1-x$"
+    },
+    {
+     "id": "ch5-s4-q2",
+     "angle": "唯一根：设 $F(x)=2x-\\int_0^xf-1$，$F(0)<0,F(1)>0,F'=2-f>0$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k5-proof-v1",
+     "angle": "区间再现：一般形式",
+     "type": "证明",
+     "stem": "证明：$\\int_0^a f(x)\\,dx=\\int_0^a f(a-x)\\,dx$.",
+     "answer": "见解析",
+     "steps": [
+      "令 $t=a-x$，则 $dx=-dt$，$x=0\\Rightarrow t=a$，$x=a\\Rightarrow t=0$。",
+      "$\\int_0^a f(x)dx=\\int_a^0f(a-t)(-dt)=\\int_0^a f(a-t)dt$。",
+      "积分变量与字母无关，即得结论。"
+     ],
+     "trap": "换元时上下限要同时换；最后把 $t$ 写回 $x$。"
+    },
+    {
+     "id": "k5-proof-v2",
+     "angle": "区间再现：$\\sin^n x$ 与 $\\cos^n x$",
+     "type": "证明",
+     "stem": "证明：$\\int_0^{\\frac\\pi2}\\sin^nx\\,dx=\\int_0^{\\frac\\pi2}\\cos^nx\\,dx$.",
+     "answer": "见解析",
+     "steps": [
+      "令 $x=\\frac\\pi2-t$，$dx=-dt$。",
+      "$\\sin x=\\cos t$，上下限互换后 $\\int_0^{\\pi/2}\\sin^nxdx=\\int_0^{\\pi/2}\\cos^ntdt$。",
+      "积分变量无关，得证。"
+     ],
+     "trap": "用区间再现 $t=\\frac\\pi2-x$。"
+    },
+    {
+     "id": "k5-proof-v3",
+     "angle": "变上限积分函数的奇偶性（名校真题风格）",
+     "type": "证明",
+     "exam": "武汉大学《高等数学J》第一学期期末题型改编",
+     "stem": "设偶函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上连续，且 $\\varphi(x)=\\int_0^x(x-2t)f(t)\\,dt$，试证明 $\\varphi(x)$ 为偶函数.",
+     "answer": "见解析",
+     "steps": [
+      "先拆：$\\varphi(x)=x\\int_0^x f(t)dt-2\\int_0^x t f(t)dt$。",
+      "$\\varphi(-x)=(-x)\\int_0^{-x}f(t)dt-2\\int_0^{-x}tf(t)dt$。",
+      "令 $t=-u$：$\\int_0^{-x}f(t)dt=-\\int_0^x f(u)du$，$\\int_0^{-x}tf(t)dt=\\int_0^x uf(u)du$。",
+      "代入得 $\\varphi(-x)=x\\int_0^x f-2\\int_0^x t f(t)dt=\\varphi(x)$，故 $\\varphi$ 为偶函数。"
+     ],
+     "trap": "先把 $x$ 提到积分号外（$x$ 与 $t$ 无关），再对 $\\varphi(-x)$ 换元 $t=-u$。"
+    }
+   ]
+  },
+  {
+   "id": "k5-compute",
+   "chapter": 5,
+   "name": "定积分计算（换元/分部/凑微分）",
+   "essence": "定积分换元必换上下限；分部：$\\int_a^bu\\,dv=[uv]_a^b-\\int_a^bv\\,du$；凑微分与不定积分类似；含根号用三角/根式代换。",
+   "angles": [
+    "分部：$I=\\int_0^1xe^{-x}dx$（选择题）",
+    "换元：$\\int_a^bf'(2x)dx$",
+    "分部：$\\int_0^1xe^xdx$",
+    "三角换元：$\\int_0^2\\sqrt{4-x^2}dx$",
+    "凑微分：$\\int_0^1\\frac{e^x}{e^x+e^{-x}}dx$",
+    "换元 $+$ 分部：$\\int_0^{\\pi^2/4}\\sin\\sqrt x\\,dx$",
+    "根式换元：$\\int_1^{16}\\frac{dx}{\\sqrt[4]x+\\sqrt x}$",
+    "凑微分：$\\int_0^1\\frac{dx}{e^x+e^{-x}}$",
+    "分段函数定积分（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch5-s0-q4",
+     "angle": "选择题：$I=\\int_0^1xe^{-x}dx$ 的估值/符号"
+    },
+    {
+     "id": "ch5-s1-q1",
+     "angle": "换元：$\\int_a^bf'(2x)dx=\\frac12[f(2b)-f(2a)]$"
+    },
+    {
+     "id": "ch5-s1-q3",
+     "angle": "分部：$\\int_0^1xe^xdx=1$"
+    },
+    {
+     "id": "ch5-s2-q1",
+     "angle": "三角换元：$\\int_0^2\\sqrt{4-x^2}dx=\\pi$"
+    },
+    {
+     "id": "ch5-s2-q3",
+     "angle": "凑微分：$\\int_0^1\\frac{e^x}{e^x+e^{-x}}dx$"
+    },
+    {
+     "id": "ch5-s2-q5",
+     "angle": "换元 $+$ 分部：$\\int_0^{\\pi^2/4}\\sin\\sqrt x\\,dx=2$"
+    },
+    {
+     "id": "ch5-s3-q4",
+     "angle": "根式换元：$\\int_1^{16}\\frac{dx}{\\sqrt[4]x+\\sqrt x}$"
+    },
+    {
+     "id": "ch5-s5-q1",
+     "angle": "凑微分：$\\int_0^1\\frac{dx}{e^x+e^{-x}}$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k5-compute-v1",
+     "angle": "分部：幂 $\\times$ 三角",
+     "type": "计算",
+     "stem": "求 $\\int_0^{\\frac\\pi2}x\\cos x\\,dx$.",
+     "answer": "$\\dfrac\\pi2-1$",
+     "steps": [
+      "$\\int_0^{\\pi/2}x\\cos xdx=[x\\sin x]_0^{\\pi/2}-\\int_0^{\\pi/2}\\sin xdx$。",
+      "$=\\frac\\pi2-[-\\cos x]_0^{\\pi/2}=\\frac\\pi2-1$。"
+     ],
+     "trap": "分部时先算边界项 $[uv]_a^b$。"
+    },
+    {
+     "id": "k5-compute-v2",
+     "angle": "根式代换：定积分换上下限",
+     "type": "计算",
+     "stem": "求 $\\int_0^1\\dfrac{dx}{1+\\sqrt x}$.",
+     "answer": "$2-2\\ln2$",
+     "steps": [
+      "令 $t=\\sqrt x$，$dx=2t\\,dt$，$x:0\\to1$ 时 $t:0\\to1$。",
+      "原式 $=\\int_0^1\\frac{2t}{1+t}dt=2\\int_0^1\\left(1-\\frac1{1+t}\\right)dt=2[t-\\ln(1+t)]_0^1$。",
+      "$=2(1-\\ln2)$。"
+     ],
+     "trap": "定积分换元一定换上下限。"
+    },
+    {
+     "id": "k5-compute-v3",
+     "angle": "分段函数的定积分（名校真题风格）",
+     "type": "计算",
+     "exam": "武汉大学《高等数学上A》2024-2025 期末题型改编",
+     "stem": "设 $f(x)=\\begin{cases}e^{-x}, & x\\ge0,\\\\ x^2+1, & x<0,\\end{cases}$ 求 $\\int_{-1}^2f(x-1)\\,dx$.",
+     "answer": "$\\dfrac{17}{3}-\\dfrac1e$",
+     "steps": [
+      "令 $u=x-1$，$dx=du$，$x\\in[-1,2]\\Rightarrow u\\in[-2,1]$。",
+      "原式 $=\\int_{-2}^1f(u)du=\\int_{-2}^0(u^2+1)du+\\int_0^1e^{-u}du$。",
+      "$\\int_{-2}^0(u^2+1)du=[\\frac{u^3}{3}+u]_{-2}^0=\\frac{14}{3}$；$\\int_0^1e^{-u}du=1-\\frac1e$。",
+      "和 $=\\frac{17}{3}-\\frac1e$。"
+     ],
+     "trap": "先换元平移，再按分段点拆区间。"
+    }
+   ]
+  },
+  {
+   "id": "k5-improper",
+   "chapter": 5,
+   "name": "反常积分",
+   "essence": "$\\int_a^{+\\infty}f=\\lim_{b\\to+\\infty}\\int_a^bf$；瑕积分 $\\int_0^1x^{-p}dx$：$p<1$ 收敛，$p\\ge1$ 发散；$\\int_1^{+\\infty}x^{-p}dx$：$p>1$ 收敛，$p\\le1$ 发散。",
+   "angles": [
+    "收敛性判定：常见反常积分",
+    "瑕积分 $p$-积分：发散条件 $p\\ge1$",
+    "反常积分 $+$ 牛−莱：$\\int_1^{+\\infty}f=F(+\\infty)-F(1)$",
+    "无穷区间换元（985真题风格）"
+   ],
+   "questions": [
+    {
+     "id": "ch5-s0-q7",
+     "angle": "反常积分收敛性判定（选择题）"
+    },
+    {
+     "id": "ch5-s1-q6",
+     "angle": "瑕积分 $\\int_0^1\\frac{dx}{x^p}$ 发散 $\\Leftrightarrow p\\ge1$"
+    },
+    {
+     "id": "ch5-s3-q1",
+     "angle": "反常积分：$f$ 是 $(1+\\frac2x)^x$ 的导数，$\\int_1^{+\\infty}f=e^2-3$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k5-improper-v1",
+     "angle": "无穷区间：$p=2$ 收敛",
+     "type": "填空",
+     "stem": "$\\int_1^{+\\infty}\\dfrac{dx}{x^2}=$ ______.",
+     "answer": "$1$",
+     "steps": [
+      "$\\int_1^bx^{-2}dx=[-\\frac1x]_1^b=1-\\frac1b$。",
+      "$b\\to+\\infty$ 时极限为 $1$。"
+     ],
+     "trap": "$p=2>1$ 收敛；$p=1$ 时发散。"
+    },
+    {
+     "id": "k5-improper-v2",
+     "angle": "瑕积分：$p=\\frac12$ 收敛",
+     "type": "填空",
+     "stem": "$\\int_0^1\\dfrac{dx}{\\sqrt x}=$ ______.",
+     "answer": "$2$",
+     "steps": [
+      "$\\int_\\varepsilon^1x^{-1/2}dx=[2\\sqrt x]_\\varepsilon^1=2-2\\sqrt\\varepsilon$。",
+      "$\\varepsilon\\to0^+$ 时极限为 $2$。"
+     ],
+     "trap": "$0$ 是瑕点，下限用 $\\varepsilon$ 取极限。"
+    },
+    {
+     "id": "k5-improper-v3",
+     "angle": "无穷区间换元（名校真题风格）",
+     "type": "计算",
+     "exam": "武汉大学第一学期高等数学B1 期末题型改编",
+     "stem": "计算反常积分 $\\int_1^{+\\infty}\\dfrac{dx}{x^2\\sqrt{1+x^2}}$.",
+     "answer": "$\\sqrt2-1$",
+     "steps": [
+      "令 $x=\\frac1t$，$dx=-\\frac{dt}{t^2}$；$x=1\\Rightarrow t=1$，$x\\to+\\infty\\Rightarrow t\\to0^+$。",
+      "$x^2\\sqrt{1+x^2}=\\frac1{t^2}\\cdot\\frac{\\sqrt{1+t^2}}{t}=\\frac{\\sqrt{1+t^2}}{t^3}$（$t>0$）。",
+      "原式 $=\\int_1^0\\frac{-dt/t^2}{\\sqrt{1+t^2}/t^3}=\\int_0^1\\frac{t}{\\sqrt{1+t^2}}dt$。",
+      "$=[\\sqrt{1+t^2}]_0^1=\\sqrt2-1$。"
+     ],
+     "trap": "倒代换 $x=1/t$ 时注意 $\\sqrt{1+x^2}=\\frac{\\sqrt{1+t^2}}{t}$（$t>0$）。"
+    }
+   ]
+  },
+  {
+   "id": "k5-area",
+   "chapter": 5,
+   "name": "定积分求平面图形面积",
+   "essence": "面积 $A=\\int_a^b|f(x)-g(x)|dx$（上减下）；对 $y$ 积分 $A=\\int_c^d|g(y)-h(y)|dy$（右减左）；多条曲线先求交点、画草图分段。",
+   "angles": [
+    "公式：对 $y$ 积分面积公式（选择题）",
+    "面积：$y=e^x$、$y=e$ 与 $y$ 轴",
+    "多条曲线：$y=x^2$ 与 $y=x$、$y=2x$",
+    "对 $y$ 积分：$y^2=\\frac x2$ 与 $x-2y=4$"
+   ],
+   "questions": [
+    {
+     "id": "ch5-s0-q9",
+     "angle": "公式：对 $y$ 积分 $A=\\int_c^d[g(y)-h(y)]dy$"
+    },
+    {
+     "id": "ch5-s1-q8",
+     "angle": "面积：$y=e^x$、$y=e$ 与 $y$ 轴 $\\to1$"
+    },
+    {
+     "id": "ch5-s2-q0",
+     "angle": "多条曲线：$y=x^2$ 与 $y=x$、$y=2x$"
+    },
+    {
+     "id": "ch5-s3-q2",
+     "angle": "对 $y$ 积分：$y^2=\\frac x2$ 与 $x-2y=4$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k5-area-v1",
+     "angle": "两曲线：上减下",
+     "type": "计算",
+     "stem": "求由曲线 $y=x^2$ 与直线 $y=2x$ 所围图形的面积.",
+     "answer": "$\\dfrac43$",
+     "steps": [
+      "交点：$x^2=2x\\Rightarrow x=0,2$。",
+      "$A=\\int_0^2(2x-x^2)dx=[x^2-\\frac{x^3}{3}]_0^2=4-\\frac83=\\frac43$。"
+     ],
+     "trap": "先求交点定上下限，再上减下。"
+    },
+    {
+     "id": "k5-area-v2",
+     "angle": "三角曲线：上减下",
+     "type": "计算",
+     "stem": "求由曲线 $y=\\sin x$、$y=\\cos x$ 与直线 $x=0$、$x=\\frac\\pi4$ 所围图形的面积.",
+     "answer": "$\\sqrt2-1$",
+     "steps": [
+      "$x\\in[0,\\frac\\pi4]$ 时 $\\cos x\\ge\\sin x$。",
+      "$A=\\int_0^{\\pi/4}(\\cos x-\\sin x)dx=[\\sin x+\\cos x]_0^{\\pi/4}=\\sqrt2-1$。"
+     ],
+     "trap": "先判断区间内谁在上。"
+    }
+   ]
+  },
+  {
+   "id": "k5-volume",
+   "chapter": 5,
+   "name": "旋转体体积",
+   "essence": "绕 $x$ 轴：$V=\\pi\\int_a^b[f(x)]^2dx$（圆盘法）；绕 $y$ 轴可用柱壳 $V=2\\pi\\int_a^bx f(x)dx$；先画草图确定积分变量与上下限。",
+   "angles": [
+    "公式：绕 $x$ 轴体积公式（填空）",
+    "体积：$xy=4,\\ x=1,\\ x=4$ 绕 $x$ 轴"
+   ],
+   "questions": [
+    {
+     "id": "ch5-s1-q5",
+     "angle": "公式：$V=\\pi\\int_a^bf^2(x)dx$"
+    },
+    {
+     "id": "ch5-s2-q4",
+     "angle": "$xy=4$：$V=\\pi\\int_1^4(\\frac4x)^2dx$"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k5-volume-v1",
+     "angle": "抛物线绕 $x$ 轴",
+     "type": "计算",
+     "stem": "求由 $y=x^2$、$x=0$、$x=1$、$y=0$ 所围图形绕 $x$ 轴旋转所得旋转体的体积.",
+     "answer": "$\\dfrac\\pi5$",
+     "steps": [
+      "$V=\\pi\\int_0^1(x^2)^2dx=\\pi\\int_0^1x^4dx$。",
+      "$=\\pi\\cdot\\frac15=\\frac\\pi5$。"
+     ],
+     "trap": "被积函数是 $[f(x)]^2=x^4$，不是 $x^2$。"
+    },
+    {
+     "id": "k5-volume-v2",
+     "angle": "根式曲线绕 $x$ 轴",
+     "type": "计算",
+     "stem": "求由 $y=\\sqrt x$、$x=0$、$x=1$、$y=0$ 所围图形绕 $x$ 轴旋转所得旋转体的体积.",
+     "answer": "$\\dfrac\\pi2$",
+     "steps": [
+      "$V=\\pi\\int_0^1(\\sqrt x)^2dx=\\pi\\int_0^1xdx$。",
+      "$=\\frac\\pi2$。"
+     ],
+     "trap": "平方后根号消掉。"
+    }
+   ]
+  },
+  {
+   "id": "k5-arclen",
+   "chapter": 5,
+   "name": "平面曲线弧长",
+   "essence": "弧长 $s=\\int_a^b\\sqrt{1+(y')^2}\\,dx$；先算 $y'$ 再化简根号（常配成完全平方或 $(1+u)^k$）。",
+   "angles": [
+    "弧长：$y=\\ln(1-x^2)$ 在 $[0,\\frac12]$（选择题）",
+    "弧长：$y=\\frac23x^{3/2}$ 在 $[a,b]$（填空）"
+   ],
+   "questions": [
+    {
+     "id": "ch5-s0-q8",
+     "angle": "$y=\\ln(1-x^2)$：$y'=-\\frac{2x}{1-x^2}$"
+    },
+    {
+     "id": "ch5-s1-q0",
+     "angle": "$y=\\frac23x^{3/2}$：$y'=\\sqrt x$，$\\sqrt{1+x}$ 积分"
+    }
+   ],
+   "variants": [
+    {
+     "id": "k5-arclen-v1",
+     "angle": "弧长：$y'=x\\sqrt{x^2+2}$",
+     "type": "计算",
+     "stem": "求曲线 $y=\\dfrac13(x^2+2)^{\\frac32}$ 相应于 $0\\le x\\le1$ 的弧长.",
+     "answer": "$\\dfrac43$",
+     "steps": [
+      "$y'=x\\sqrt{x^2+2}$，$1+(y')^2=1+x^2(x^2+2)=(x^2+1)^2$。",
+      "$s=\\int_0^1\\sqrt{(x^2+1)^2}dx=\\int_0^1(x^2+1)dx=\\frac13+1=\\frac43$。"
+     ],
+     "trap": "$\\sqrt{(x^2+1)^2}=x^2+1$（$x^2+1>0$）。"
+    },
+    {
+     "id": "k5-arclen-v2",
+     "angle": "弧长：直线段验证公式",
+     "type": "填空",
+     "stem": "曲线 $y=2x+1$ 在 $0\\le x\\le1$ 上的弧长为 ______.",
+     "answer": "$\\sqrt5$",
+     "steps": [
+      "$y'=2$，$\\sqrt{1+(y')^2}=\\sqrt5$。",
+      "$s=\\int_0^1\\sqrt5\\,dx=\\sqrt5$。"
+     ],
+     "trap": "开方后是 $\\sqrt5$，不是 $1+2$。"
+    }
+   ]
+  }
+ ]
+};
+
+</script>
 <script>window.__SINGLE__=true;</script>
 <script>
 /* 高数(一) 100分速刷 v2 — mobile-first app (vanilla JS, offline) */
@@ -6566,6 +9257,13 @@ window.EXTRA = {
   const MOCKS = window.MOCKS || [];
   const MEMORY = window.MEMORY || { global: [], chapters: [], examTips: [] };
   const EXTRA = window.EXTRA || { items: {} };
+  const KNOW = window.KNOWLEDGE || { kps: [] };
+  const KPS = KNOW.kps || [];
+  const KP_BY_ID = {}, KP_BY_Q = {};
+  KPS.forEach((k) => {
+    KP_BY_ID[k.id] = k;
+    (k.questions || []).forEach((x) => { KP_BY_Q[x.id] = { kp: k, angle: x.angle || '' }; });
+  });
   const LS_PROG = 'he_math_progress_v1';
   const LS_PREFS = 'he_math_prefs_v1';
   const LS_GAME = 'he_math_game_v1';
@@ -6605,10 +9303,18 @@ window.EXTRA = {
     const e = EXTRA.items && EXTRA.items[q.id];
     if (e) { q.methods = e.methods || []; q.fast = e.fast || ''; q.grad = e.grad || ''; q.drill = e.drill || []; q.best = e.best || ''; q.deep = e.deep || ''; q.competition = e.competition || ''; }
   });
+  const ALL_BY_ID = {};
+  ALL.forEach((q) => {
+    ALL_BY_ID[q.id] = q;
+    const m = KP_BY_Q[q.id];
+    if (m) { q.kpId = m.kp.id; q.kpName = m.kp.name; q.kpAngle = m.angle; }
+  });
+  function varMastery(id) { return state.progress['v:' + id] || 0; }
 
   const state = {
     view: 'plan',
     chapter: 'all', type: 'all', status: 'all', search: '',
+    kpChapter: 'all', kpSearch: '', kpTodo: false, kpFocus: '', kpOpen: {}, varOpen: {},
     list: [], idx: 0, selected: null, revealed: false, answerTab: 'quick', order: null,
     progress: {}, prefs: { theme: 'light', fontSize: 16 },
     game: { xp: 0, streak: 0, best: 0, daily: { date: '', count: 0, goal: 20 }, achievements: {}, awarded: {} },
@@ -6695,6 +9401,7 @@ window.EXTRA = {
     if (v === 'answers') renderAnswers();
     if (v === 'formula') renderFormulaTab();
     if (v === 'pages') renderPages();
+    if (v === 'kp') renderKpView();
     if (v === 'plan') { updateStats(); renderGameMap(); }
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
@@ -6706,6 +9413,9 @@ window.EXTRA = {
   function updateStats() {
     const total = ALL.length, answered = ALL.filter((q) => mastery(q.id)).length;
     const st = $('#statTotal'), sm = $('#statMy'); if (st) st.textContent = total || '—'; if (sm) sm.textContent = total ? Math.round(answered / total * 100) + '%' : '0%';
+    const sk = $('#statKp'), sv = $('#statVar');
+    if (sk) sk.textContent = KPS.length || '—';
+    if (sv) sv.textContent = KPS.reduce((n, k) => n + (k.variants || []).length, 0) || '—';
   }
 
   // ---------- practice filters ----------
@@ -6728,7 +9438,7 @@ window.EXTRA = {
     else if (state.status === 'wrong') arr = arr.filter((q) => mastery(q.id) === 1);
     else if (state.status === 'mastered') arr = arr.filter((q) => mastery(q.id) === 2);
     const kw = state.search.trim().toLowerCase();
-    if (kw) arr = arr.filter((q) => [q.stem, q.topic, q.keyPoint, q.answer, q.secName, q.chTitle, q.label || q.no].join(' ').toLowerCase().indexOf(kw) >= 0);
+    if (kw) arr = arr.filter((q) => [q.stem, q.topic, q.keyPoint, q.answer, q.secName, q.chTitle, q.label || q.no, q.kpName || '', q.kpAngle || ''].join(' ').toLowerCase().indexOf(kw) >= 0);
     if (state.order && state.order.length) { const pos = {}; state.order.forEach((id, i) => { pos[id] = i; }); arr.sort((a, b) => (pos[a.id] == null ? 1e9 : pos[a.id]) - (pos[b.id] == null ? 1e9 : pos[b.id])); }
     state.list = arr;
     if (!keep) { state.idx = 0; state.selected = null; state.revealed = false; }
@@ -6747,10 +9457,46 @@ window.EXTRA = {
     if (q.secType === 'single' && q.options && q.options[ans]) ans = ans + '. ' + q.options[ans];
     return '<div class="ans-bar"><span class="lbl">答案</span><span class="val">' + rich(ans || '见解析') + '</span></div>';
   }
+  function methodNoteHtml(s) {
+    if (!s) return '';
+    const parts = String(s).split(/(?=为什么想到：|条件：|易错：|适用：|参考：|来源：)/).filter((x) => x.trim());
+    if (parts.length <= 1) return '<div class="method-note">' + rich(s) + '</div>';
+    return '<div class="method-note">' + parts.map((p) => {
+      const m = p.match(/^(为什么想到|条件|易错|适用|参考|来源)：([\s\S]*)$/);
+      if (!m) return '<div class="mn-row">' + rich(p) + '</div>';
+      const isRef = m[1] === '参考' || m[1] === '来源';
+      return '<div class="mn-row' + (isRef ? ' ref' : '') + '"><b>' + m[1] + '</b>' + rich(m[2]) + '</div>';
+    }).join('') + '</div>';
+  }
+  function kpRowHtml(qid, angle) {
+    const x = ALL_BY_ID[qid]; if (!x) return '';
+    const m = mastery(qid);
+    return '<button class="kp-qrow" onclick="app.openQ(\'' + x.id + '\')">' +
+      '<span class="kp-q-angle">' + rich(angle || x.kpAngle || x.topic || '') + '</span>' +
+      '<span class="kp-q-side"><span class="kp-q-meta">' + esc(TYPE_LABEL[x.secType] || '题') + ' · 第 ' + esc(x.label || x.no) + ' 题</span>' +
+      '<span class="qstatus ' + (m === 2 ? 'ok' : (m === 1 ? 'bad' : '')) + '">' + (m === 2 ? '已掌握' : (m === 1 ? '错题' : '未刷')) + '</span></span></button>';
+  }
+  function varCardHtml(v) {
+    const vm = varMastery(v.id);
+    const open = !!state.varOpen[v.id];
+    return '<div class="var-card' + (vm === 2 ? ' done' : '') + (vm === 1 ? ' wrong' : '') + '" data-var="' + esc(v.id) + '">' +
+      '<div class="var-head"><span class="vtag type">' + esc(v.type || '变式') + '</span><span class="vtag angle">' + esc(v.angle || '') + '</span>' + (v.exam ? '<span class="vtag exam">985期末同款</span>' : '') + '<span class="vtag st ok">已掌握</span><span class="vtag st bad">错题</span></div>' +
+      '<div class="var-stem">' + rich(v.stem || '') + '</div>' +
+      '<div class="var-actions"><button class="var-toggle" onclick="app.toggleVar(this)">' + (open ? '收起解析' : '显示答案与解析') + '</button><button class="var-mark ok" onclick="app.markVar(\'' + esc(v.id) + '\',2,this)">✓ 我会了</button><button class="var-mark bad" onclick="app.markVar(\'' + esc(v.id) + '\',1,this)">✗ 加入错题</button></div>' +
+      '<div class="var-body"' + (open ? '' : ' hidden') + '>' +
+        '<div class="ans-bar"><span class="lbl">答案</span><span class="val">' + rich(v.answer || '') + '</span></div>' +
+        (v.steps || []).map((s, i) => '<div class="step"><b>' + (i + 1) + '</b><div>' + rich(s) + '</div></div>').join('') +
+        (v.trap ? '<div class="trap-box"><b>易错</b> ' + rich(v.trap) + '</div>' : '') +
+        (v.exam ? '<div class="vsrc">' + esc(v.exam) + '（题型参考，本题为改编）</div>' : '') +
+      '</div></div>';
+  }
   function answerPanel(q, tab) {
     tab = tab || state.answerTab;
+    const kp = q.kpId ? KP_BY_ID[q.kpId] : null;
+    const hasVar = !!(kp && (kp.variants || []).length);
     const hasMulti = (Array.isArray(q.methods) && q.methods.length) || !!q.fast || !!q.grad || (Array.isArray(q.drill) && q.drill.length) || !!q.best || !!q.deep || !!q.competition;
     if (tab === 'multi' && !hasMulti) tab = 'quick';
+    if (tab === 'variant' && !hasVar) tab = 'quick';
     if (tab === 'multi' && !hasMulti) state.answerTab = 'quick';
     const quick = q.quick || q.keyPoint || '';
     const detail = (Array.isArray(q.steps) && q.steps.length ? q.steps.map((s, i) => '<div class="step"><b>' + (i + 1) + '</b><div>' + rich(s) + '</div></div>').join('') : '') + (q.solution ? '<p>' + rich(q.solution) + '</p>' : '');
@@ -6776,7 +9522,7 @@ window.EXTRA = {
           const tag = String(m.tag || '标准');
           const cls = /竞赛/.test(tag) ? 'comp' : (/考研|拓展|文献/.test(tag) ? 'grad' : (/速解|技巧|秒/.test(tag) ? 'fast' : 'std'));
           const body = (Array.isArray(m.steps) ? m.steps.map((s, j) => '<div class="step"><b>' + (j + 1) + '</b><div>' + rich(s) + '</div></div>').join('') : '') + (m.solution ? '<p>' + rich(m.solution) + '</p>' : '');
-          return '<div class="method-card"><div class="method-head"><span class="mtag ' + cls + '">' + esc(tag) + '</span><b>' + esc(m.name || ('解法' + (i + 1))) + '</b></div>' + body + (m.note ? '<div class="method-note">' + rich(m.note) + '</div>' : '') + '</div>';
+          return '<div class="method-card"><div class="method-head"><span class="mtag ' + cls + '">' + esc(tag) + '</span><b>' + esc(m.name || ('解法' + (i + 1))) + '</b></div>' + body + methodNoteHtml(m.note) + '</div>';
         }).join('');
       }
       if (q.best) mhtml = '<div class="best-box"><b>优解</b> ' + rich(q.best) + '</div>' + mhtml;
@@ -6788,6 +9534,14 @@ window.EXTRA = {
       pane = '<div class="ans-pane">' + (mhtml || '<div class="quick-box"><b>提示</b> 本题暂无额外多解/考研拓展；先把“详解”里的标准步骤写熟，再看“易错”。</div>') + '</div>';
     } else if (tab === 'detail') {
       pane = '<div class="ans-pane">' + (detail || '<p class="muted">暂无解析</p>') + '</div>';
+    } else if (tab === 'variant') {
+      const rel = (kp.questions || []).filter((x) => x.id !== q.id);
+      pane = '<div class="ans-pane">' +
+        '<div class="kp-rel-t">同考点 · 不同考法（原题 ' + ((kp.questions || []).length) + ' 题）</div>' +
+        '<div class="kp-qlist">' + (rel.length ? rel.map((x) => kpRowHtml(x.id, x.angle)).join('') : '<div class="muted" style="padding:4px 0">本考点只有这一道原题，直接看下面的变式。</div>') + '</div>' +
+        '<div class="kp-rel-t">变式训练 · 换个考法（' + kp.variants.length + ' 题）</div>' +
+        kp.variants.map(varCardHtml).join('') +
+        '<div class="vsrc">变式与原题为同考点不同考法；标注「985期末同款」的为名校近年期末题型改编，不是原题照抄。</div></div>';
     } else {
       pane = '<div class="ans-pane">' + trap + '</div>';
     }
@@ -6795,8 +9549,9 @@ window.EXTRA = {
       '<button class="' + (tab === 'quick' ? 'active' : '') + '" onclick="app.setTab(\'quick\')">速记</button>' +
       (hasMulti ? '<button class="' + (tab === 'multi' ? 'active' : '') + '" onclick="app.setTab(\'multi\')">多解<span class="tab-dot">•</span></button>' : '') +
       '<button class="' + (tab === 'detail' ? 'active' : '') + '" onclick="app.setTab(\'detail\')">详解</button>' +
-      '<button class="' + (tab === 'trap' ? 'active' : '') + '" onclick="app.setTab(\'trap\')">易错</button></div>' +
-      pane + extra;
+      '<button class="' + (tab === 'trap' ? 'active' : '') + '" onclick="app.setTab(\'trap\')">易错</button>' +
+      (hasVar ? '<button class="' + (tab === 'variant' ? 'active' : '') + '" onclick="app.setTab(\'variant\')">变式<span class="tab-n">' + kp.variants.length + '</span></button>' : '') +
+      '</div>' + pane + extra;
   }
 
   // ---------- practice render ----------
@@ -6809,14 +9564,23 @@ window.EXTRA = {
       return;
     }
     const q = state.list[state.idx], st = mastery(q.id);
+    const kp = q.kpId ? KP_BY_ID[q.kpId] : null;
     const meta = [
       '<span class="mchip ch">' + q.chapter + '章 ' + esc(q.chTitle) + '</span>',
-      '<span class="mchip">' + esc(q.secName || TYPE_LABEL[q.secType]) + '</span>',
+      '<span class="mchip">' + esc(TYPE_LABEL[q.secType] || q.secName || '题') + '</span>',
       '<span class="mchip">第 ' + esc(q.label || q.no) + ' 题</span>',
       q.score ? '<span class="mchip sc">' + esc(q.score) + ' 分</span>' : (q.secTotal ? '<span class="mchip sc">本节共 ' + esc(q.secTotal) + ' 分</span>' : ''),
-      q.topic ? '<span class="mchip">' + esc(q.topic) + '</span>' : '',
       st === 2 ? '<span class="mchip ok">已掌握</span>' : (st === 1 ? '<span class="mchip bad">错题</span>' : '')
     ].filter(Boolean).join('');
+    let kpRow = '';
+    if (kp) {
+      kpRow = '<div class="qkp-row">' +
+        '<button class="kp-chip" data-kp="' + esc(kp.id) + '" onclick="app.openKp(\'' + esc(kp.id) + '\')"><span class="kp-chip-k">考点</span>' + esc(kp.name) + '<span class="kp-chip-n">同考点 ' + ((kp.questions || []).length) + ' 题 · 变式 ' + ((kp.variants || []).length) + ' ›</span></button>' +
+        (q.topic ? '<div class="qtopic"><span>考法</span>' + rich(q.topic) + '</div>' : '') +
+        '</div>';
+    } else if (q.topic) {
+      kpRow = '<div class="qkp-row"><div class="qtopic"><span>考法</span>' + rich(q.topic) + '</div></div>';
+    }
     let opts = '';
     if (q.secType === 'single' && q.options) {
       opts = '<div class="qoptions">' + Object.keys(q.options).map((k) => {
@@ -6833,7 +9597,7 @@ window.EXTRA = {
       ? '<button class="big primary" onclick="app.goNext()">下一题 →</button><button class="icon-btn" onclick="app.mark(1)" title="加入错题">✗</button><button class="icon-btn" onclick="app.mark(2)" title="我掌握了">✓</button>'
       : '<button class="big primary" onclick="app.reveal()">提交 / 显示答案</button>';
     stage.innerHTML = '<article class="qcard" id="qcard">' +
-      '<div class="qmeta">' + meta + '</div>' +
+      '<div class="qmeta">' + meta + '</div>' + kpRow +
       '<div class="qstem"><p>' + rich(q.stem || '') + '</p></div>' + opts +
       '<div class="qactions">' + actions + '</div>' + answerHtml +
       '</article>' +
@@ -6943,6 +9707,117 @@ window.EXTRA = {
     if (k === 'p' || k === 'arrowleft') { e.preventDefault(); app.goPrev(); return; }
     if (['a','b','c','d'].includes(k)) { const q = state.list[state.idx]; if (q && q.secType === 'single' && q.options && q.options[k.toUpperCase()] && !state.revealed) { state.selected = k.toUpperCase(); renderPractice(); } }
   });
+
+  // ---------- knowledge points: same KP, different test angles + variants ----------
+  function kpCounts(k) {
+    const qids = (k.questions || []).map((x) => x.id);
+    const vs = k.variants || [];
+    return {
+      qt: qids.length, qd: qids.filter((id) => mastery(id) === 2).length, qw: qids.filter((id) => mastery(id) === 1).length,
+      vt: vs.length, vd: vs.filter((v) => varMastery(v.id) === 2).length, vw: vs.filter((v) => varMastery(v.id) === 1).length
+    };
+  }
+  function renderKpView() {
+    const wrap = $('#kpStage'); if (!wrap) return;
+    const chipWrap = $('#kpChips');
+    if (chipWrap) {
+      const counts = {}; KPS.forEach((k) => { counts[k.chapter] = (counts[k.chapter] || 0) + 1; });
+      let h = '<button class="chip' + (state.kpChapter === 'all' ? ' active' : '') + '" onclick="app.setKpChapter(\'all\')">全部考点<span class="cnt">' + KPS.length + '</span></button>';
+      QUIZ.chapters.forEach((ch) => { h += '<button class="chip' + (String(state.kpChapter) === String(ch.chapter) ? ' active' : '') + '" onclick="app.setKpChapter(\'' + ch.chapter + '\')">' + ch.chapter + '章 ' + esc(ch.title) + '<span class="cnt">' + (counts[ch.chapter] || 0) + '</span></button>'; });
+      chipWrap.innerHTML = h;
+    }
+    const kw = state.kpSearch.trim().toLowerCase();
+    const list = KPS.filter((k) => {
+      if (state.kpChapter !== 'all' && String(k.chapter) !== String(state.kpChapter)) return false;
+      if (state.kpTodo) { const c = kpCounts(k); if (c.qd === c.qt && c.vd === c.vt) return false; }
+      if (!kw) return true;
+      const hay = [k.name, k.essence, k.chapter + '章', (k.angles || []).join(' '),
+        (k.questions || []).map((x) => { const q = ALL_BY_ID[x.id]; return (x.angle || '') + ' ' + (q ? [q.stem, q.topic, q.answer, q.label || q.no].join(' ') : ''); }).join(' '),
+        (k.variants || []).map((v) => [v.stem, v.answer, v.angle, v.type, v.exam || ''].join(' ')).join(' ')].join(' ').toLowerCase();
+      return hay.indexOf(kw) >= 0;
+    });
+    const totalV = KPS.reduce((n, k) => n + (k.variants || []).length, 0);
+    const doneQ = ALL.filter((q) => q.kpId && mastery(q.id) === 2).length;
+    const doneV = KPS.reduce((n, k) => n + (k.variants || []).filter((v) => varMastery(v.id) === 2).length, 0);
+    const stEl = $('#kpStats');
+    if (stEl) stEl.innerHTML = '<span>共 <b>' + KPS.length + '</b> 考点 / <b>' + ALL.length + '</b> 原题 / <b>' + totalV + '</b> 变式</span><span>已掌握：原题 <b>' + doneQ + '</b> · 变式 <b>' + doneV + '</b></span>' + ((kw || state.kpTodo || state.kpChapter !== 'all') ? '<span>筛选命中 <b>' + list.length + '</b> 个</span>' : '');
+    const tb = $('#kpTodoBtn'); if (tb) tb.classList.toggle('active', !!state.kpTodo);
+    if (!KPS.length) { wrap.innerHTML = '<div class="card empty">考点数据尚未生成（knowledge.js）。</div>'; return; }
+    if (!list.length) { wrap.innerHTML = '<div class="card empty">没有匹配的考点。<br><button class="pill" style="margin-top:8px" onclick="app.clearKpFilter()">清除筛选</button></div>'; return; }
+    wrap.innerHTML = list.map((k) => {
+      const c = kpCounts(k);
+      const open = !!state.kpOpen[k.id] || state.kpFocus === k.id;
+      const pct = (c.qt + c.vt) ? Math.round((c.qd + c.vd) / (c.qt + c.vt) * 100) : 0;
+      const examCount = (k.variants || []).filter((v) => v.exam).length;
+      const ch = QUIZ.chapters.filter((x) => x.chapter === k.chapter)[0];
+      return '<details class="kp-card" data-kp="' + esc(k.id) + '"' + (open ? ' open' : '') + '>' +
+        '<summary><div class="kp-head"><span class="kp-title">' + rich(k.name) + '</span><span class="kp-prog">原题 ' + c.qd + '/' + c.qt + ' · 变式 ' + c.vd + '/' + c.vt + '</span></div>' +
+        '<div class="kp-sub">第' + k.chapter + '章 ' + esc(ch ? ch.title : '') + ' · 考法 ' + ((k.angles || []).length) + ' · 变式 ' + c.vt + (examCount ? ' · 985期末同款 ' + examCount : '') + (c.qw || c.vw ? ' · 错题 ' + (c.qw + c.vw) : '') + '</div>' +
+        '<div class="kp-bar"><i style="width:' + pct + '%"></i></div></summary>' +
+        '<div class="kp-body">' +
+          '<div class="kp-essence"><b>考查本质</b> ' + rich(k.essence || '') + '</div>' +
+          '<div class="kp-angles"><b>常见考法</b> ' + (k.angles || []).map((a) => '<span class="angle-tag">' + esc(a) + '</span>').join(' ') + '</div>' +
+          '<div class="kp-rel-t">同考点 · 不同考法（原题 ' + c.qt + ' 题，点击进入练习）</div>' +
+          '<div class="kp-qlist">' + (k.questions || []).map((x) => kpRowHtml(x.id, x.angle)).join('') + '</div>' +
+          '<div class="kp-rel-t">变式训练 · 换个考法（' + c.vt + ' 题，先自己做再看解析）</div>' +
+          (k.variants || []).map(varCardHtml).join('') +
+        '</div></details>';
+    }).join('');
+    $$('.kp-card', wrap).forEach((el) => { const sm = el.querySelector('summary'); if (sm) typeset(sm); if (el.open) { const body = el.querySelector('.kp-body'); if (body) typeset(body); } });
+  }
+  app.setKpChapter = function (c) { state.kpChapter = String(c); state.kpFocus = ''; renderKpView(); };
+  app.toggleKpTodo = function () { state.kpTodo = !state.kpTodo; state.kpFocus = ''; renderKpView(); };
+  app.clearKpFilter = function () { state.kpChapter = 'all'; state.kpSearch = ''; state.kpTodo = false; state.kpFocus = ''; const i = $('#kpSearch'); if (i) i.value = ''; renderKpView(); };
+  app.openKp = function (id) {
+    if (!KP_BY_ID[id]) { switchView('kp'); return; }
+    state.kpChapter = 'all'; state.kpSearch = ''; state.kpTodo = false; state.kpFocus = id; state.kpOpen[id] = true;
+    const si = $('#kpSearch'); if (si) si.value = '';
+    switchView('kp');
+    try { history.replaceState(null, '', '#kp=' + encodeURIComponent(id)); } catch (e) {}
+    setTimeout(() => { const el = document.querySelector('.kp-card[data-kp="' + id + '"]'); if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 50);
+  };
+  app.openQ = function (id) {
+    const q = ALL_BY_ID[id]; if (!q) return;
+    state.chapter = 'all'; state.type = 'all'; state.status = 'all'; state.search = ''; state.order = null;
+    if (state.view !== 'practice') switchView('practice');
+    applyFilters(false);
+    const i = state.list.findIndex((x) => x.id === id);
+    if (i >= 0) state.idx = i;
+    state.selected = null; state.revealed = false; state.fillVal = ''; state.answerTab = 'quick';
+    renderPractice();
+    try { history.replaceState(null, '', '#q=' + encodeURIComponent(id)); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+  app.toggleVar = function (btn) {
+    const card = btn.closest('.var-card'); if (!card) return;
+    const id = card.getAttribute('data-var');
+    const body = card.querySelector('.var-body'); if (!body) return;
+    const show = body.hidden; body.hidden = !show;
+    state.varOpen[id] = show;
+    btn.textContent = show ? '收起解析' : '显示答案与解析';
+    if (show) typeset(body);
+  };
+  app.markVar = function (id, v, btn) {
+    state.progress['v:' + id] = v; saveProgress();
+    const card = btn.closest('.var-card');
+    if (card) {
+      card.classList.toggle('done', v === 2); card.classList.toggle('wrong', v === 1);
+      $$('.var-mark', card).forEach((b) => b.classList.toggle('on', b === btn));
+    }
+    toast(v === 2 ? '变式已标记：掌握' : '变式已加入错题');
+    if (state.view === 'kp') renderKpView();
+  };
+  document.addEventListener('toggle', (e) => {
+    const t = e.target;
+    if (!t || !t.classList || !t.classList.contains('kp-card')) return;
+    state.kpOpen[t.getAttribute('data-kp')] = t.open;
+    if (t.open) { const body = t.querySelector('.kp-body'); if (body) typeset(body); }
+  }, true);
+  let kpTimer = null;
+  const kpSearchEl = $('#kpSearch');
+  if (kpSearchEl) kpSearchEl.addEventListener('input', () => { clearTimeout(kpTimer); kpTimer = setTimeout(() => { state.kpSearch = kpSearchEl.value; state.kpFocus = ''; renderKpView(); }, 180); });
+  const kpTodoEl = $('#kpTodoBtn');
+  if (kpTodoEl) kpTodoEl.addEventListener('click', () => app.toggleKpTodo());
 
   // ---------- mock ----------
   function mockLevel(m) { return m.examId || 'A'; }
@@ -7405,9 +10280,11 @@ openSheet('<div class="sheet-title">' + esc(r.title) + '<button onclick="app.clo
   renderGameHUD(); renderGameMap();
   const initial = (location.hash || '').replace('#', '');
 const mm = initial.match(/^mock([ABC])$/i);
-const qm = initial.match(/^q=([^&]+)(?:&tab=(quick|multi|detail|trap))?/);
+const qm = initial.match(/^q=([^&]+)(?:&tab=(quick|multi|detail|trap|variant))?/);
+const km = initial.match(/^kp=(.+)$/);
 const rm = initial.match(/^research=(study|methods|competition)$/);
 if (mm) { switchView('mock'); app.startMock(mm[1].toUpperCase()); }
+  else if (km) { app.openKp(decodeURIComponent(km[1])); }
   else if (qm) {
     const qid = decodeURIComponent(qm[1]);
     state.chapter = 'all'; state.type = 'all'; state.status = 'all'; state.search = ''; state.order = null;
@@ -7416,7 +10293,7 @@ if (mm) { switchView('mock'); app.startMock(mm[1].toUpperCase()); }
 if (found >= 0) { state.idx = found; state.revealed = true; state.answerTab = qm[2] || 'quick'; renderPractice(); }
 }
 else if (rm) { switchView('plan'); setTimeout(() => app.openResearch(rm[1]), 300); }
-else switchView(['plan','practice','mock','answers','formula','pages'].includes(initial) ? initial : 'plan');
+else switchView(['plan','practice','kp','mock','answers','formula','pages'].includes(initial) ? initial : 'plan');
   window.addEventListener('beforeunload', () => { saveMock(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) saveMock(); });
 })();
